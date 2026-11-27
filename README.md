@@ -1,15 +1,15 @@
-# 星流-RSI
+# Stellar-Stream-RSI（星流-RSI）
 
 An LLM agent fits the GD-1 stellar-stream forward model of Price-Whelan & Bonaca (2018, Figure 2) by calling the model and reading its residuals, and an outer SkillOpt loop rewrites the agent's tuning Skill from its own trial records.
 
-星流-RSI 是一个把大模型 Agent 接入天体物理正演模型的闭环实验框架，由两层闭环组成：
+Stellar-Stream-RSI（星流-RSI）是一个把大模型 Agent 接入恒星流（stellar stream）正演模型的闭环实验框架，由两层闭环组成：
 
 - **调参闭环（Agent 内环）**：Agent 反复调用 GD-1 星流正演模型（Price-Whelan & Bonaca 2018，图 2），根据残差修改参数，反推前身星团的当前位置和瓦解时间。
 - **经验闭环（RSI 外环）**：SkillOpt 读取 Agent 自己的调参记录，改写它遵循的调参经验（Skill），再由验证门决定接受还是拒绝。
 
 本仓库提供正演模型、评估服务、基于 PenguinHarness 的 Agent 运行框架、SkillOpt 接口、各版 Skill，以及下文全部结果的汇总数据。
 
-<p align="center"><img src="figures/framework.png" width="620" alt="星流-RSI 的三层结构：正演模型、Agent 内环和 RSI 外环"></p>
+<p align="center"><img src="figures/framework.png" width="620" alt="Stellar-Stream-RSI 的三层结构：正演模型、Agent 内环和 RSI 外环"></p>
 
 ## 主要结果
 
@@ -71,7 +71,7 @@ Agent 以无特权用户 pwagent 运行在独立的挂载命名空间中：/mnt 
 已在 Linux 上测试（WSL 2 下的 Ubuntu 24.04），需要 sudo 权限。仓库应放在 pwagent 无法进入的目录中，例如当前用户的 home 目录。
 
 ~~~bash
-git clone https://github.com/Yu-Yang-Li/gd1-forward-agent-rsi && cd gd1-forward-agent-rsi
+git clone https://github.com/Yu-Yang-Li/stellar-stream-rsi && cd stellar-stream-rsi
 git clone https://github.com/adrn/GD1-DR2 external/GD1-DR2 && git -C external/GD1-DR2 checkout 106b629
 git clone https://github.com/microsoft/SkillOpt external/SkillOpt && git -C external/SkillOpt checkout 45f65ca
 
