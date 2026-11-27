@@ -12,8 +12,15 @@ The optimizer uses the same model, endpoint and key as the agent (LLM_MODEL, LLM
 private/llm.key). ROLLOUT_REPEATS sets how often each target is attempted per rollout:
 1 for run 01, 2 (default) from run 02. EVAL_BUDGET is the forward-model budget per trial.
 SELECT_TARGETS lists the gate's targets (default select-00..03; run 03 uses strat-00..07).
+FEEDBACK=diagnostic (run 04) adds search diagnostics to the verified outcome the optimizer
+reads: how widely the dissolution time was sampled, how close the nearest and the
+best-scoring evaluations came to the truth, and which kind of failure it was. All of it is
+relative to the truth, never the true values. MAX_SKILL_CHARS caps the Skill length: the
+optimizer is told the cap, and a longer candidate is scored as failing every gate item
+without running it.
 """
 import json
+import math
 import os
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
@@ -32,9 +39,45 @@ BUDGET = int(os.environ.get("EVAL_BUDGET", "10"))
 TRAIN = [f"train-{i:02d}-r{r}" for r in range(1, REPEATS + 1) for i in range(8)]
 SELECT_TARGETS = os.environ.get("SELECT_TARGETS", "select-00 select-01 select-02 select-03").split()
 SELECT = [f"{target}-r{r}" for r in range(1, REPEATS + 1) for target in SELECT_TARGETS]
+FEEDBACK = os.environ.get("FEEDBACK", "outcome")
+MAX_SKILL_CHARS = int(os.environ.get("MAX_SKILL_CHARS", "0"))
+LOG_TOLERANCE = math.log(1.25)
 
 
-def conversation(trial, result):
+def diagnostics(trial, target):
+    truth = json.loads((ROOT / "private/targets/truth.json").read_text(encoding="utf-8"))[target]
+    rows = [json.loads(line) for line in (trial / "evaluations.jsonl").read_text(encoding="utf-8").splitlines()]
+    if not rows:
+        return "Search diagnostics: no forward-model evaluation was made."
+    times = sorted({row["t_end_myr"] for row in rows})
+    ratio = [row["t_end_myr"] / truth["t_end_myr"] for row in rows]
+    nearest = min(ratio, key=lambda r: abs(math.log(r)))
+    offsets = [row["phi1_prog_deg"] - truth["phi1_prog_deg"] for row in rows]
+    best = min(range(len(rows)), key=lambda i: rows[i]["search"]["total"])
+    nearest_ok = abs(math.log(nearest)) <= LOG_TOLERANCE
+    best_time_ok = abs(math.log(ratio[best])) <= LOG_TOLERANCE
+    best_position_ok = abs(offsets[best]) <= 2
+    if not nearest_ok:
+        kind = ("the search never sampled a dissolution time within the tolerance of the truth, "
+                "so no refinement around the sampled values could recover it")
+    elif not best_time_ok:
+        kind = ("a dissolution time within the tolerance was sampled, but an evaluation at a time outside "
+                "the tolerance scored better on the visible bins")
+    elif not best_position_ok:
+        kind = "the dissolution time was found, but the best-scoring evaluation had the wrong position"
+    else:
+        kind = ("the best-scoring evaluation was within both tolerances; "
+                "compare it with the submitted pair to see whether the answer matched the search")
+    return (f"Search diagnostics: {len(rows)} evaluations, {len(times)} distinct dissolution times tried, "
+            f"from {times[0]:g} to {times[-1]:g} Myr (allowed 20 to 1500). "
+            f"Nearest dissolution time tried: x{nearest:.2f} of the truth "
+            f"({'within' if nearest_ok else 'OUTSIDE'} the factor-1.25 tolerance). "
+            f"Nearest position tried: {min(abs(o) for o in offsets):.1f} deg from the truth. "
+            f"Best-scoring evaluation (number {best + 1}): position {offsets[best]:+.1f} deg, "
+            f"time x{ratio[best]:.2f} of the truth. Analysis: {kind}.")
+
+
+def conversation(trial, result, target):
     messages, loaded = [], False
     for trace in sorted((trial / "traces").glob("*/*/*.jsonl")):
         for line in trace.read_text(encoding="utf-8").splitlines():
@@ -63,8 +106,13 @@ def conversation(trial, result):
                     f"Evaluations used: {result['evaluations']}.")
     else:
         feedback = f"Verified outcome: no valid answer.json was submitted ({result.get('reason', '')})."
-    messages.append({"role": "system", "content": feedback + " Suggest reusable search procedure. "
-                     "Do not put any target-specific number into the Skill."})
+    if FEEDBACK == "diagnostic":
+        feedback += " " + diagnostics(trial, target)
+    request = " Suggest reusable search procedure. Do not put any target-specific number into the Skill."
+    if MAX_SKILL_CHARS:
+        request += (f" The whole Skill must stay under {MAX_SKILL_CHARS} characters: propose one short, "
+                    "concrete rule, and prefer replacing a vague sentence over adding text.")
+    messages.append({"role": "system", "content": feedback + request})
     return messages
 
 
@@ -87,6 +135,12 @@ class StreamTuning(EnvAdapter):
         folder.mkdir(parents=True, exist_ok=True)
         skill = folder / "SKILL.md"
         skill.write_text(skill_content, encoding="utf-8", newline="\n")
+        if MAX_SKILL_CHARS and len(skill_content) > MAX_SKILL_CHARS:
+            print(f"  Skill has {len(skill_content)} characters, above the cap of {MAX_SKILL_CHARS}: "
+                  "every item counts as failed", flush=True)
+            return [{"id": item, "hard": 0, "soft": 0.0, "task_type": "stream-parameter-tuning",
+                     "question": "Tune two forward-model parameters.",
+                     "fail_reason": f"Skill longer than {MAX_SKILL_CHARS} characters"} for item in env_manager]
 
         def one(item):
             target = item.rsplit("-r", 1)[0]
@@ -97,7 +151,7 @@ class StreamTuning(EnvAdapter):
                                   timeout=54 * BUDGET + 360)
             (folder / f"{item}.log").write_text(done.stdout[-3000:] + done.stderr[-3000:], encoding="utf-8")
             result = json.loads((export / "result.json").read_text(encoding="utf-8"))
-            messages = conversation(export, result)
+            messages = conversation(export, result, target)
             prediction = folder / "predictions" / item
             prediction.mkdir(parents=True, exist_ok=True)
             (prediction / "conversation.json").write_text(json.dumps(messages, ensure_ascii=False, indent=2),
