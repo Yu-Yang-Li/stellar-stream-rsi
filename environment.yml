@@ -1,0 +1,14 @@
+# Forward-model environment: the versions gala 0.3 and the GD1-DR2 notebooks were written for.
+# After creating it: <env>/bin/python -m pip install --no-build-isolation astro-gala==0.3
+name: gd1-rsi-kit
+channels:
+  - conda-forge
+dependencies:
+  - python=3.7
+  - numpy=1.16
+  - scipy=1.2
+  - astropy=3.2
+  - cython=0.29
+  - setuptools=44
+  - pyyaml
+  - pip

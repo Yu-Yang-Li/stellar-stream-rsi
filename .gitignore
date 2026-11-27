@@ -1,0 +1,9 @@
+# Hidden truth, synthetic targets, API key and per-trial tokens
+private/
+# Trial outputs, SkillOpt runs, baselines
+runs/
+# Third-party checkouts (GD1-DR2, SkillOpt) and local environments
+external/
+envs/
+__pycache__/
+*.pyc

@@ -1,0 +1,46 @@
+  [model config] backend=openai_compatible  optimizer=DeepSeek-V4.1-Flash-1017 (openai_compatible)  target=DeepSeek-V4.1-Flash-1017 (openai_compatible)  reasoning=medium
+  [initial skill] skill\initial.md (439 chars)
+
+  [config] epochs=1 steps/epoch=1 (auto) accum=1 batch_size=8
+  [config] train_size=8
+  [config] batches/epoch=1 total_steps=1 games/epoch=8
+  [config] lr_scheduler=cosine edit_budget=3 min_edit_budget=3
+  [config] skill_update_mode=patch lr_control_mode=fixed rewrite_reasoning_effort=off rewrite_max_completion_tokens=4096
+  [config] longitudinal_pair_policy=mixed
+  [config] base_seeds=[43]
+  [gate] metric=soft
+  [slow update] acceptance=force-accept (unconditional)
+
+============================================================
+  BASELINE — evaluate initial skill on Selection set (valid_seen)
+============================================================
+  Selection items: 4
+  PenguinHarness select-01: hard=1 soft=0.8786 evals=10 status=scored
+  PenguinHarness select-00: hard=0 soft=0.8704 evals=10 status=scored
+  PenguinHarness select-03: hard=1 soft=0.9689 evals=10 status=scored
+  PenguinHarness select-02: hard=1 soft=0.9863 evals=10 status=scored
+  [baseline result] selection hard=0.7500 soft=0.9261 gate[soft]=0.9261
+
+  [EPOCH 1/1] shuffled_seeds=[43]
+
+  [STEP 1/1] epoch=1 step_in_epoch=0 ==============================
+    [1/6 ROLLOUT] train items=8 (from pool, batch_seed=43)
+  PenguinHarness train-00: hard=1 soft=0.9262 evals=10 status=scored
+  PenguinHarness train-03: hard=0 soft=0.8556 evals=10 status=scored
+  PenguinHarness train-02: hard=1 soft=0.9245 evals=10 status=scored
+  PenguinHarness train-01: hard=0 soft=0.5768 evals=10 status=scored
+  PenguinHarness train-04: hard=0 soft=0.7218 evals=10 status=scored
+  PenguinHarness train-05: hard=1 soft=0.9792 evals=10 status=scored
+  PenguinHarness train-06: hard=1 soft=0.9113 evals=10 status=scored
+  PenguinHarness train-07: hard=0 soft=0.8642 evals=10 status=scored
+    [1/6 done] hard=0.5000 soft=0.8449
+    [2/6 REFLECT minibatch] failure=4→1 groups  success=4→1 groups  (M=4, L=3, workers=1)
+      [analyst] 1/2 minibatch_fail_000 (4 trajs) → 3 edits
+      [analyst] 2/2 minibatch_succ_000 (4 trajs) → 3 edits
+    [2/6 done] failure_patches=1 success_patches=1
+    [3/6 AGGREGATE] failure=1 success=1 (parallel, workers=1)
+    [aggregate final] 3+3 → 6 edits
+    [3/6 done] merged 6 edits
+    [4/6 SELECT] 6 -> 3 edits (budget=3, lr_control=fixed)
+    [5/6 UPDATE] skill_len 439 -> 2382
+    [6/6 EVALUATE] selection items=4

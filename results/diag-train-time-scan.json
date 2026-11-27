@@ -1,0 +1,1581 @@
+{
+ "times": [
+  20.0,
+  41.0,
+  84.0,
+  173.0,
+  356.0,
+  730.0,
+  1500.0
+ ],
+ "rows": [
+  {
+   "target": "train-00",
+   "tag": "true",
+   "phi1": -31.2,
+   "t": 20.0,
+   "total": 0.2321,
+   "scatter": 0.0078,
+   "ch": {
+    "density": 0.87,
+    "phi2": 0.036,
+    "pm1": 0.017,
+    "pm2": 0.005
+   }
+  },
+  {
+   "target": "train-00",
+   "tag": "true",
+   "phi1": -31.2,
+   "t": 41.0,
+   "total": 0.1618,
+   "scatter": 0.0101,
+   "ch": {
+    "density": 0.596,
+    "phi2": 0.034,
+    "pm1": 0.014,
+    "pm2": 0.004
+   }
+  },
+  {
+   "target": "train-00",
+   "tag": "true",
+   "phi1": -31.2,
+   "t": 84.0,
+   "total": 0.0645,
+   "scatter": 0.0091,
+   "ch": {
+    "density": 0.208,
+    "phi2": 0.034,
+    "pm1": 0.013,
+    "pm2": 0.004
+   }
+  },
+  {
+   "target": "train-00",
+   "tag": "true",
+   "phi1": -31.2,
+   "t": 173.0,
+   "total": 0.2036,
+   "scatter": 0.0173,
+   "ch": {
+    "density": 0.749,
+    "phi2": 0.044,
+    "pm1": 0.017,
+    "pm2": 0.004
+   }
+  },
+  {
+   "target": "train-00",
+   "tag": "true",
+   "phi1": -31.2,
+   "t": 356.0,
+   "total": 0.3316,
+   "scatter": 0.0054,
+   "ch": {
+    "density": 1.202,
+    "phi2": 0.101,
+    "pm1": 0.019,
+    "pm2": 0.005
+   }
+  },
+  {
+   "target": "train-00",
+   "tag": "true",
+   "phi1": -31.2,
+   "t": 730.0,
+   "total": 0.539,
+   "scatter": 0.0025,
+   "ch": {
+    "density": 1.887,
+    "phi2": 0.22,
+    "pm1": 0.038,
+    "pm2": 0.01
+   }
+  },
+  {
+   "target": "train-00",
+   "tag": "true",
+   "phi1": -31.2,
+   "t": 1500.0,
+   "total": 0.6692,
+   "scatter": 0.0065,
+   "ch": {
+    "density": 2.191,
+    "phi2": 0.379,
+    "pm1": 0.085,
+    "pm2": 0.022
+   }
+  },
+  {
+   "target": "train-00",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 20.0,
+   "total": 0.2538,
+   "scatter": 0.0085,
+   "ch": {
+    "density": 0.94,
+    "phi2": 0.055,
+    "pm1": 0.017,
+    "pm2": 0.004
+   }
+  },
+  {
+   "target": "train-00",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 41.0,
+   "total": 0.188,
+   "scatter": 0.012,
+   "ch": {
+    "density": 0.683,
+    "phi2": 0.052,
+    "pm1": 0.014,
+    "pm2": 0.003
+   }
+  },
+  {
+   "target": "train-00",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 84.0,
+   "total": 0.0666,
+   "scatter": 0.003,
+   "ch": {
+    "density": 0.196,
+    "phi2": 0.052,
+    "pm1": 0.015,
+    "pm2": 0.003
+   }
+  },
+  {
+   "target": "train-00",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 173.0,
+   "total": 0.1984,
+   "scatter": 0.0206,
+   "ch": {
+    "density": 0.707,
+    "phi2": 0.065,
+    "pm1": 0.017,
+    "pm2": 0.004
+   }
+  },
+  {
+   "target": "train-00",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 356.0,
+   "total": 0.3195,
+   "scatter": 0.0179,
+   "ch": {
+    "density": 1.136,
+    "phi2": 0.121,
+    "pm1": 0.017,
+    "pm2": 0.004
+   }
+  },
+  {
+   "target": "train-00",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 730.0,
+   "total": 0.5386,
+   "scatter": 0.0078,
+   "ch": {
+    "density": 1.878,
+    "phi2": 0.235,
+    "pm1": 0.032,
+    "pm2": 0.009
+   }
+  },
+  {
+   "target": "train-00",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 1500.0,
+   "total": 0.672,
+   "scatter": 0.0123,
+   "ch": {
+    "density": 2.197,
+    "phi2": 0.386,
+    "pm1": 0.085,
+    "pm2": 0.021
+   }
+  },
+  {
+   "target": "train-01",
+   "tag": "true",
+   "phi1": -35.7,
+   "t": 20.0,
+   "total": 0.1218,
+   "scatter": 0.0146,
+   "ch": {
+    "density": 0.43,
+    "phi2": 0.037,
+    "pm1": 0.016,
+    "pm2": 0.004
+   }
+  },
+  {
+   "target": "train-01",
+   "tag": "true",
+   "phi1": -35.7,
+   "t": 41.0,
+   "total": 0.0611,
+   "scatter": 0.0165,
+   "ch": {
+    "density": 0.19,
+    "phi2": 0.035,
+    "pm1": 0.016,
+    "pm2": 0.004
+   }
+  },
+  {
+   "target": "train-01",
+   "tag": "true",
+   "phi1": -35.7,
+   "t": 84.0,
+   "total": 0.1705,
+   "scatter": 0.017,
+   "ch": {
+    "density": 0.627,
+    "phi2": 0.032,
+    "pm1": 0.019,
+    "pm2": 0.004
+   }
+  },
+  {
+   "target": "train-01",
+   "tag": "true",
+   "phi1": -35.7,
+   "t": 173.0,
+   "total": 0.363,
+   "scatter": 0.0243,
+   "ch": {
+    "density": 1.389,
+    "phi2": 0.04,
+    "pm1": 0.019,
+    "pm2": 0.004
+   }
+  },
+  {
+   "target": "train-01",
+   "tag": "true",
+   "phi1": -35.7,
+   "t": 356.0,
+   "total": 0.4235,
+   "scatter": 0.0155,
+   "ch": {
+    "density": 1.577,
+    "phi2": 0.083,
+    "pm1": 0.028,
+    "pm2": 0.006
+   }
+  },
+  {
+   "target": "train-01",
+   "tag": "true",
+   "phi1": -35.7,
+   "t": 730.0,
+   "total": 0.6246,
+   "scatter": 0.0102,
+   "ch": {
+    "density": 2.251,
+    "phi2": 0.192,
+    "pm1": 0.045,
+    "pm2": 0.01
+   }
+  },
+  {
+   "target": "train-01",
+   "tag": "true",
+   "phi1": -35.7,
+   "t": 1500.0,
+   "total": 0.6801,
+   "scatter": 0.0196,
+   "ch": {
+    "density": 2.23,
+    "phi2": 0.381,
+    "pm1": 0.089,
+    "pm2": 0.02
+   }
+  },
+  {
+   "target": "train-01",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 20.0,
+   "total": 0.3047,
+   "scatter": 0.0065,
+   "ch": {
+    "density": 0.868,
+    "phi2": 0.25,
+    "pm1": 0.085,
+    "pm2": 0.016
+   }
+  },
+  {
+   "target": "train-01",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 41.0,
+   "total": 0.27,
+   "scatter": 0.0066,
+   "ch": {
+    "density": 0.735,
+    "phi2": 0.248,
+    "pm1": 0.082,
+    "pm2": 0.015
+   }
+  },
+  {
+   "target": "train-01",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 84.0,
+   "total": 0.2839,
+   "scatter": 0.0135,
+   "ch": {
+    "density": 0.792,
+    "phi2": 0.245,
+    "pm1": 0.082,
+    "pm2": 0.016
+   }
+  },
+  {
+   "target": "train-01",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 173.0,
+   "total": 0.3746,
+   "scatter": 0.0211,
+   "ch": {
+    "density": 1.157,
+    "phi2": 0.242,
+    "pm1": 0.083,
+    "pm2": 0.016
+   }
+  },
+  {
+   "target": "train-01",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 356.0,
+   "total": 0.4037,
+   "scatter": 0.0203,
+   "ch": {
+    "density": 1.272,
+    "phi2": 0.245,
+    "pm1": 0.08,
+    "pm2": 0.017
+   }
+  },
+  {
+   "target": "train-01",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 730.0,
+   "total": 0.5839,
+   "scatter": 0.0066,
+   "ch": {
+    "density": 1.96,
+    "phi2": 0.289,
+    "pm1": 0.071,
+    "pm2": 0.016
+   }
+  },
+  {
+   "target": "train-01",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 1500.0,
+   "total": 0.6739,
+   "scatter": 0.0191,
+   "ch": {
+    "density": 2.166,
+    "phi2": 0.415,
+    "pm1": 0.092,
+    "pm2": 0.022
+   }
+  },
+  {
+   "target": "train-02",
+   "tag": "true",
+   "phi1": -29.4,
+   "t": 20.0,
+   "total": 0.5439,
+   "scatter": 0.0095,
+   "ch": {
+    "density": 2.025,
+    "phi2": 0.119,
+    "pm1": 0.025,
+    "pm2": 0.007
+   }
+  },
+  {
+   "target": "train-02",
+   "tag": "true",
+   "phi1": -29.4,
+   "t": 41.0,
+   "total": 0.4893,
+   "scatter": 0.0113,
+   "ch": {
+    "density": 1.811,
+    "phi2": 0.119,
+    "pm1": 0.022,
+    "pm2": 0.006
+   }
+  },
+  {
+   "target": "train-02",
+   "tag": "true",
+   "phi1": -29.4,
+   "t": 84.0,
+   "total": 0.3669,
+   "scatter": 0.0132,
+   "ch": {
+    "density": 1.333,
+    "phi2": 0.111,
+    "pm1": 0.019,
+    "pm2": 0.005
+   }
+  },
+  {
+   "target": "train-02",
+   "tag": "true",
+   "phi1": -29.4,
+   "t": 173.0,
+   "total": 0.2293,
+   "scatter": 0.0098,
+   "ch": {
+    "density": 0.816,
+    "phi2": 0.08,
+    "pm1": 0.018,
+    "pm2": 0.004
+   }
+  },
+  {
+   "target": "train-02",
+   "tag": "true",
+   "phi1": -29.4,
+   "t": 356.0,
+   "total": 0.1012,
+   "scatter": 0.0284,
+   "ch": {
+    "density": 0.356,
+    "phi2": 0.034,
+    "pm1": 0.013,
+    "pm2": 0.003
+   }
+  },
+  {
+   "target": "train-02",
+   "tag": "true",
+   "phi1": -29.4,
+   "t": 730.0,
+   "total": 0.2774,
+   "scatter": 0.0029,
+   "ch": {
+    "density": 0.941,
+    "phi2": 0.136,
+    "pm1": 0.025,
+    "pm2": 0.008
+   }
+  },
+  {
+   "target": "train-02",
+   "tag": "true",
+   "phi1": -29.4,
+   "t": 1500.0,
+   "total": 0.5643,
+   "scatter": 0.0015,
+   "ch": {
+    "density": 1.863,
+    "phi2": 0.298,
+    "pm1": 0.077,
+    "pm2": 0.02
+   }
+  },
+  {
+   "target": "train-02",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 20.0,
+   "total": 0.5439,
+   "scatter": 0.0095,
+   "ch": {
+    "density": 2.025,
+    "phi2": 0.119,
+    "pm1": 0.025,
+    "pm2": 0.007
+   }
+  },
+  {
+   "target": "train-02",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 41.0,
+   "total": 0.4893,
+   "scatter": 0.0113,
+   "ch": {
+    "density": 1.811,
+    "phi2": 0.119,
+    "pm1": 0.022,
+    "pm2": 0.006
+   }
+  },
+  {
+   "target": "train-02",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 84.0,
+   "total": 0.3669,
+   "scatter": 0.0132,
+   "ch": {
+    "density": 1.333,
+    "phi2": 0.111,
+    "pm1": 0.019,
+    "pm2": 0.005
+   }
+  },
+  {
+   "target": "train-02",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 173.0,
+   "total": 0.2293,
+   "scatter": 0.0098,
+   "ch": {
+    "density": 0.816,
+    "phi2": 0.08,
+    "pm1": 0.018,
+    "pm2": 0.004
+   }
+  },
+  {
+   "target": "train-02",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 356.0,
+   "total": 0.1012,
+   "scatter": 0.0284,
+   "ch": {
+    "density": 0.356,
+    "phi2": 0.034,
+    "pm1": 0.013,
+    "pm2": 0.003
+   }
+  },
+  {
+   "target": "train-02",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 730.0,
+   "total": 0.2774,
+   "scatter": 0.0029,
+   "ch": {
+    "density": 0.941,
+    "phi2": 0.136,
+    "pm1": 0.025,
+    "pm2": 0.008
+   }
+  },
+  {
+   "target": "train-02",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 1500.0,
+   "total": 0.5643,
+   "scatter": 0.0015,
+   "ch": {
+    "density": 1.863,
+    "phi2": 0.298,
+    "pm1": 0.077,
+    "pm2": 0.02
+   }
+  },
+  {
+   "target": "train-03",
+   "tag": "true",
+   "phi1": -10.4,
+   "t": 20.0,
+   "total": 0.1861,
+   "scatter": 0.0065,
+   "ch": {
+    "density": 0.675,
+    "phi2": 0.038,
+    "pm1": 0.025,
+    "pm2": 0.006
+   }
+  },
+  {
+   "target": "train-03",
+   "tag": "true",
+   "phi1": -10.4,
+   "t": 41.0,
+   "total": 0.1388,
+   "scatter": 0.0045,
+   "ch": {
+    "density": 0.491,
+    "phi2": 0.04,
+    "pm1": 0.02,
+    "pm2": 0.004
+   }
+  },
+  {
+   "target": "train-03",
+   "tag": "true",
+   "phi1": -10.4,
+   "t": 84.0,
+   "total": 0.0459,
+   "scatter": 0.0048,
+   "ch": {
+    "density": 0.126,
+    "phi2": 0.038,
+    "pm1": 0.016,
+    "pm2": 0.003
+   }
+  },
+  {
+   "target": "train-03",
+   "tag": "true",
+   "phi1": -10.4,
+   "t": 173.0,
+   "total": 0.1459,
+   "scatter": 0.0075,
+   "ch": {
+    "density": 0.51,
+    "phi2": 0.045,
+    "pm1": 0.024,
+    "pm2": 0.005
+   }
+  },
+  {
+   "target": "train-03",
+   "tag": "true",
+   "phi1": -10.4,
+   "t": 356.0,
+   "total": 0.2628,
+   "scatter": 0.0081,
+   "ch": {
+    "density": 0.904,
+    "phi2": 0.101,
+    "pm1": 0.038,
+    "pm2": 0.008
+   }
+  },
+  {
+   "target": "train-03",
+   "tag": "true",
+   "phi1": -10.4,
+   "t": 730.0,
+   "total": 0.4379,
+   "scatter": 0.016,
+   "ch": {
+    "density": 1.519,
+    "phi2": 0.186,
+    "pm1": 0.036,
+    "pm2": 0.011
+   }
+  },
+  {
+   "target": "train-03",
+   "tag": "true",
+   "phi1": -10.4,
+   "t": 1500.0,
+   "total": 0.6413,
+   "scatter": 0.0125,
+   "ch": {
+    "density": 2.164,
+    "phi2": 0.323,
+    "pm1": 0.055,
+    "pm2": 0.023
+   }
+  },
+  {
+   "target": "train-03",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 20.0,
+   "total": 0.5345,
+   "scatter": 0.0054,
+   "ch": {
+    "density": 1.286,
+    "phi2": 0.637,
+    "pm1": 0.168,
+    "pm2": 0.047
+   }
+  },
+  {
+   "target": "train-03",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 41.0,
+   "total": 0.5335,
+   "scatter": 0.0039,
+   "ch": {
+    "density": 1.278,
+    "phi2": 0.637,
+    "pm1": 0.171,
+    "pm2": 0.048
+   }
+  },
+  {
+   "target": "train-03",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 84.0,
+   "total": 0.5853,
+   "scatter": 0.0085,
+   "ch": {
+    "density": 1.486,
+    "phi2": 0.631,
+    "pm1": 0.176,
+    "pm2": 0.048
+   }
+  },
+  {
+   "target": "train-03",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 173.0,
+   "total": 0.6499,
+   "scatter": 0.0221,
+   "ch": {
+    "density": 1.766,
+    "phi2": 0.61,
+    "pm1": 0.177,
+    "pm2": 0.047
+   }
+  },
+  {
+   "target": "train-03",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 356.0,
+   "total": 0.6024,
+   "scatter": 0.0161,
+   "ch": {
+    "density": 1.622,
+    "phi2": 0.564,
+    "pm1": 0.178,
+    "pm2": 0.046
+   }
+  },
+  {
+   "target": "train-03",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 730.0,
+   "total": 0.6446,
+   "scatter": 0.0113,
+   "ch": {
+    "density": 1.89,
+    "phi2": 0.472,
+    "pm1": 0.176,
+    "pm2": 0.042
+   }
+  },
+  {
+   "target": "train-03",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 1500.0,
+   "total": 0.5925,
+   "scatter": 0.0177,
+   "ch": {
+    "density": 1.782,
+    "phi2": 0.372,
+    "pm1": 0.18,
+    "pm2": 0.037
+   }
+  },
+  {
+   "target": "train-04",
+   "tag": "true",
+   "phi1": -53.2,
+   "t": 20.0,
+   "total": 0.7297,
+   "scatter": 0.0069,
+   "ch": {
+    "density": 2.661,
+    "phi2": 0.179,
+    "pm1": 0.071,
+    "pm2": 0.008
+   }
+  },
+  {
+   "target": "train-04",
+   "tag": "true",
+   "phi1": -53.2,
+   "t": 41.0,
+   "total": 0.6751,
+   "scatter": 0.0095,
+   "ch": {
+    "density": 2.443,
+    "phi2": 0.18,
+    "pm1": 0.069,
+    "pm2": 0.008
+   }
+  },
+  {
+   "target": "train-04",
+   "tag": "true",
+   "phi1": -53.2,
+   "t": 84.0,
+   "total": 0.5667,
+   "scatter": 0.0097,
+   "ch": {
+    "density": 2.01,
+    "phi2": 0.181,
+    "pm1": 0.068,
+    "pm2": 0.008
+   }
+  },
+  {
+   "target": "train-04",
+   "tag": "true",
+   "phi1": -53.2,
+   "t": 173.0,
+   "total": 0.4539,
+   "scatter": 0.0143,
+   "ch": {
+    "density": 1.591,
+    "phi2": 0.162,
+    "pm1": 0.055,
+    "pm2": 0.007
+   }
+  },
+  {
+   "target": "train-04",
+   "tag": "true",
+   "phi1": -53.2,
+   "t": 356.0,
+   "total": 0.3,
+   "scatter": 0.0098,
+   "ch": {
+    "density": 1.063,
+    "phi2": 0.103,
+    "pm1": 0.029,
+    "pm2": 0.005
+   }
+  },
+  {
+   "target": "train-04",
+   "tag": "true",
+   "phi1": -53.2,
+   "t": 730.0,
+   "total": 0.092,
+   "scatter": 0.0184,
+   "ch": {
+    "density": 0.315,
+    "phi2": 0.031,
+    "pm1": 0.02,
+    "pm2": 0.002
+   }
+  },
+  {
+   "target": "train-04",
+   "tag": "true",
+   "phi1": -53.2,
+   "t": 1500.0,
+   "total": 0.4939,
+   "scatter": 0.0169,
+   "ch": {
+    "density": 1.71,
+    "phi2": 0.194,
+    "pm1": 0.06,
+    "pm2": 0.012
+   }
+  },
+  {
+   "target": "train-04",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 20.0,
+   "total": 0.8118,
+   "scatter": 0.0073,
+   "ch": {
+    "density": 2.542,
+    "phi2": 0.425,
+    "pm1": 0.247,
+    "pm2": 0.033
+   }
+  },
+  {
+   "target": "train-04",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 41.0,
+   "total": 0.7588,
+   "scatter": 0.0101,
+   "ch": {
+    "density": 2.335,
+    "phi2": 0.423,
+    "pm1": 0.245,
+    "pm2": 0.033
+   }
+  },
+  {
+   "target": "train-04",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 84.0,
+   "total": 0.6393,
+   "scatter": 0.0119,
+   "ch": {
+    "density": 1.863,
+    "phi2": 0.418,
+    "pm1": 0.243,
+    "pm2": 0.033
+   }
+  },
+  {
+   "target": "train-04",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 173.0,
+   "total": 0.5533,
+   "scatter": 0.0156,
+   "ch": {
+    "density": 1.532,
+    "phi2": 0.405,
+    "pm1": 0.243,
+    "pm2": 0.033
+   }
+  },
+  {
+   "target": "train-04",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 356.0,
+   "total": 0.5777,
+   "scatter": 0.0117,
+   "ch": {
+    "density": 1.664,
+    "phi2": 0.379,
+    "pm1": 0.237,
+    "pm2": 0.032
+   }
+  },
+  {
+   "target": "train-04",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 730.0,
+   "total": 0.6037,
+   "scatter": 0.0099,
+   "ch": {
+    "density": 1.824,
+    "phi2": 0.345,
+    "pm1": 0.219,
+    "pm2": 0.027
+   }
+  },
+  {
+   "target": "train-04",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 1500.0,
+   "total": 0.7386,
+   "scatter": 0.0093,
+   "ch": {
+    "density": 2.398,
+    "phi2": 0.342,
+    "pm1": 0.192,
+    "pm2": 0.023
+   }
+  },
+  {
+   "target": "train-05",
+   "tag": "true",
+   "phi1": -30.7,
+   "t": 20.0,
+   "total": 0.6809,
+   "scatter": 0.0096,
+   "ch": {
+    "density": 2.326,
+    "phi2": 0.312,
+    "pm1": 0.067,
+    "pm2": 0.018
+   }
+  },
+  {
+   "target": "train-05",
+   "tag": "true",
+   "phi1": -30.7,
+   "t": 41.0,
+   "total": 0.6551,
+   "scatter": 0.0099,
+   "ch": {
+    "density": 2.228,
+    "phi2": 0.308,
+    "pm1": 0.065,
+    "pm2": 0.018
+   }
+  },
+  {
+   "target": "train-05",
+   "tag": "true",
+   "phi1": -30.7,
+   "t": 84.0,
+   "total": 0.6217,
+   "scatter": 0.0099,
+   "ch": {
+    "density": 2.099,
+    "phi2": 0.305,
+    "pm1": 0.065,
+    "pm2": 0.018
+   }
+  },
+  {
+   "target": "train-05",
+   "tag": "true",
+   "phi1": -30.7,
+   "t": 173.0,
+   "total": 0.5877,
+   "scatter": 0.0074,
+   "ch": {
+    "density": 1.99,
+    "phi2": 0.281,
+    "pm1": 0.062,
+    "pm2": 0.017
+   }
+  },
+  {
+   "target": "train-05",
+   "tag": "true",
+   "phi1": -30.7,
+   "t": 356.0,
+   "total": 0.478,
+   "scatter": 0.0098,
+   "ch": {
+    "density": 1.614,
+    "phi2": 0.227,
+    "pm1": 0.056,
+    "pm2": 0.015
+   }
+  },
+  {
+   "target": "train-05",
+   "tag": "true",
+   "phi1": -30.7,
+   "t": 730.0,
+   "total": 0.268,
+   "scatter": 0.0095,
+   "ch": {
+    "density": 0.922,
+    "phi2": 0.102,
+    "pm1": 0.039,
+    "pm2": 0.009
+   }
+  },
+  {
+   "target": "train-05",
+   "tag": "true",
+   "phi1": -30.7,
+   "t": 1500.0,
+   "total": 0.1822,
+   "scatter": 0.0105,
+   "ch": {
+    "density": 0.587,
+    "phi2": 0.099,
+    "pm1": 0.037,
+    "pm2": 0.007
+   }
+  },
+  {
+   "target": "train-05",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 20.0,
+   "total": 0.687,
+   "scatter": 0.0092,
+   "ch": {
+    "density": 2.366,
+    "phi2": 0.301,
+    "pm1": 0.063,
+    "pm2": 0.017
+   }
+  },
+  {
+   "target": "train-05",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 41.0,
+   "total": 0.6618,
+   "scatter": 0.0098,
+   "ch": {
+    "density": 2.266,
+    "phi2": 0.299,
+    "pm1": 0.064,
+    "pm2": 0.018
+   }
+  },
+  {
+   "target": "train-05",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 84.0,
+   "total": 0.6221,
+   "scatter": 0.01,
+   "ch": {
+    "density": 2.11,
+    "phi2": 0.292,
+    "pm1": 0.068,
+    "pm2": 0.018
+   }
+  },
+  {
+   "target": "train-05",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 173.0,
+   "total": 0.5906,
+   "scatter": 0.0149,
+   "ch": {
+    "density": 2.008,
+    "phi2": 0.267,
+    "pm1": 0.069,
+    "pm2": 0.018
+   }
+  },
+  {
+   "target": "train-05",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 356.0,
+   "total": 0.4711,
+   "scatter": 0.007,
+   "ch": {
+    "density": 1.594,
+    "phi2": 0.212,
+    "pm1": 0.062,
+    "pm2": 0.016
+   }
+  },
+  {
+   "target": "train-05",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 730.0,
+   "total": 0.2628,
+   "scatter": 0.0068,
+   "ch": {
+    "density": 0.912,
+    "phi2": 0.092,
+    "pm1": 0.038,
+    "pm2": 0.009
+   }
+  },
+  {
+   "target": "train-05",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 1500.0,
+   "total": 0.1788,
+   "scatter": 0.0112,
+   "ch": {
+    "density": 0.573,
+    "phi2": 0.106,
+    "pm1": 0.031,
+    "pm2": 0.006
+   }
+  },
+  {
+   "target": "train-06",
+   "tag": "true",
+   "phi1": -32.2,
+   "t": 20.0,
+   "total": 0.6884,
+   "scatter": 0.0107,
+   "ch": {
+    "density": 2.49,
+    "phi2": 0.212,
+    "pm1": 0.041,
+    "pm2": 0.011
+   }
+  },
+  {
+   "target": "train-06",
+   "tag": "true",
+   "phi1": -32.2,
+   "t": 41.0,
+   "total": 0.6443,
+   "scatter": 0.0122,
+   "ch": {
+    "density": 2.318,
+    "phi2": 0.208,
+    "pm1": 0.041,
+    "pm2": 0.011
+   }
+  },
+  {
+   "target": "train-06",
+   "tag": "true",
+   "phi1": -32.2,
+   "t": 84.0,
+   "total": 0.5435,
+   "scatter": 0.0153,
+   "ch": {
+    "density": 1.926,
+    "phi2": 0.2,
+    "pm1": 0.038,
+    "pm2": 0.01
+   }
+  },
+  {
+   "target": "train-06",
+   "tag": "true",
+   "phi1": -32.2,
+   "t": 173.0,
+   "total": 0.4416,
+   "scatter": 0.0105,
+   "ch": {
+    "density": 1.548,
+    "phi2": 0.178,
+    "pm1": 0.032,
+    "pm2": 0.008
+   }
+  },
+  {
+   "target": "train-06",
+   "tag": "true",
+   "phi1": -32.2,
+   "t": 356.0,
+   "total": 0.3178,
+   "scatter": 0.0119,
+   "ch": {
+    "density": 1.12,
+    "phi2": 0.12,
+    "pm1": 0.024,
+    "pm2": 0.007
+   }
+  },
+  {
+   "target": "train-06",
+   "tag": "true",
+   "phi1": -32.2,
+   "t": 730.0,
+   "total": 0.0848,
+   "scatter": 0.0133,
+   "ch": {
+    "density": 0.277,
+    "phi2": 0.044,
+    "pm1": 0.016,
+    "pm2": 0.003
+   }
+  },
+  {
+   "target": "train-06",
+   "tag": "true",
+   "phi1": -32.2,
+   "t": 1500.0,
+   "total": 0.4434,
+   "scatter": 0.0168,
+   "ch": {
+    "density": 1.498,
+    "phi2": 0.219,
+    "pm1": 0.045,
+    "pm2": 0.011
+   }
+  },
+  {
+   "target": "train-06",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 20.0,
+   "total": 0.6836,
+   "scatter": 0.009,
+   "ch": {
+    "density": 2.47,
+    "phi2": 0.202,
+    "pm1": 0.051,
+    "pm2": 0.012
+   }
+  },
+  {
+   "target": "train-06",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 41.0,
+   "total": 0.6397,
+   "scatter": 0.0107,
+   "ch": {
+    "density": 2.297,
+    "phi2": 0.2,
+    "pm1": 0.05,
+    "pm2": 0.012
+   }
+  },
+  {
+   "target": "train-06",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 84.0,
+   "total": 0.5457,
+   "scatter": 0.0122,
+   "ch": {
+    "density": 1.928,
+    "phi2": 0.192,
+    "pm1": 0.051,
+    "pm2": 0.012
+   }
+  },
+  {
+   "target": "train-06",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 173.0,
+   "total": 0.4459,
+   "scatter": 0.009,
+   "ch": {
+    "density": 1.553,
+    "phi2": 0.167,
+    "pm1": 0.052,
+    "pm2": 0.012
+   }
+  },
+  {
+   "target": "train-06",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 356.0,
+   "total": 0.332,
+   "scatter": 0.0155,
+   "ch": {
+    "density": 1.156,
+    "phi2": 0.115,
+    "pm1": 0.046,
+    "pm2": 0.011
+   }
+  },
+  {
+   "target": "train-06",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 730.0,
+   "total": 0.1543,
+   "scatter": 0.0066,
+   "ch": {
+    "density": 0.509,
+    "phi2": 0.078,
+    "pm1": 0.025,
+    "pm2": 0.006
+   }
+  },
+  {
+   "target": "train-06",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 1500.0,
+   "total": 0.4502,
+   "scatter": 0.0096,
+   "ch": {
+    "density": 1.51,
+    "phi2": 0.225,
+    "pm1": 0.053,
+    "pm2": 0.013
+   }
+  },
+  {
+   "target": "train-07",
+   "tag": "true",
+   "phi1": -24.8,
+   "t": 20.0,
+   "total": 0.4413,
+   "scatter": 0.0099,
+   "ch": {
+    "density": 1.645,
+    "phi2": 0.079,
+    "pm1": 0.035,
+    "pm2": 0.007
+   }
+  },
+  {
+   "target": "train-07",
+   "tag": "true",
+   "phi1": -24.8,
+   "t": 41.0,
+   "total": 0.3834,
+   "scatter": 0.015,
+   "ch": {
+    "density": 1.425,
+    "phi2": 0.074,
+    "pm1": 0.029,
+    "pm2": 0.006
+   }
+  },
+  {
+   "target": "train-07",
+   "tag": "true",
+   "phi1": -24.8,
+   "t": 84.0,
+   "total": 0.2504,
+   "scatter": 0.0203,
+   "ch": {
+    "density": 0.909,
+    "phi2": 0.069,
+    "pm1": 0.019,
+    "pm2": 0.005
+   }
+  },
+  {
+   "target": "train-07",
+   "tag": "true",
+   "phi1": -24.8,
+   "t": 173.0,
+   "total": 0.0963,
+   "scatter": 0.0105,
+   "ch": {
+    "density": 0.317,
+    "phi2": 0.051,
+    "pm1": 0.013,
+    "pm2": 0.003
+   }
+  },
+  {
+   "target": "train-07",
+   "tag": "true",
+   "phi1": -24.8,
+   "t": 356.0,
+   "total": 0.1276,
+   "scatter": 0.0138,
+   "ch": {
+    "density": 0.42,
+    "phi2": 0.075,
+    "pm1": 0.012,
+    "pm2": 0.004
+   }
+  },
+  {
+   "target": "train-07",
+   "tag": "true",
+   "phi1": -24.8,
+   "t": 730.0,
+   "total": 0.3694,
+   "scatter": 0.006,
+   "ch": {
+    "density": 1.275,
+    "phi2": 0.159,
+    "pm1": 0.035,
+    "pm2": 0.009
+   }
+  },
+  {
+   "target": "train-07",
+   "tag": "true",
+   "phi1": -24.8,
+   "t": 1500.0,
+   "total": 0.6083,
+   "scatter": 0.0027,
+   "ch": {
+    "density": 2.02,
+    "phi2": 0.318,
+    "pm1": 0.076,
+    "pm2": 0.018
+   }
+  },
+  {
+   "target": "train-07",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 20.0,
+   "total": 0.459,
+   "scatter": 0.01,
+   "ch": {
+    "density": 1.47,
+    "phi2": 0.282,
+    "pm1": 0.07,
+    "pm2": 0.014
+   }
+  },
+  {
+   "target": "train-07",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 41.0,
+   "total": 0.4059,
+   "scatter": 0.0127,
+   "ch": {
+    "density": 1.248,
+    "phi2": 0.284,
+    "pm1": 0.077,
+    "pm2": 0.015
+   }
+  },
+  {
+   "target": "train-07",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 84.0,
+   "total": 0.2897,
+   "scatter": 0.0128,
+   "ch": {
+    "density": 0.779,
+    "phi2": 0.278,
+    "pm1": 0.085,
+    "pm2": 0.017
+   }
+  },
+  {
+   "target": "train-07",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 173.0,
+   "total": 0.2742,
+   "scatter": 0.0028,
+   "ch": {
+    "density": 0.74,
+    "phi2": 0.25,
+    "pm1": 0.089,
+    "pm2": 0.018
+   }
+  },
+  {
+   "target": "train-07",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 356.0,
+   "total": 0.3396,
+   "scatter": 0.008,
+   "ch": {
+    "density": 1.052,
+    "phi2": 0.2,
+    "pm1": 0.088,
+    "pm2": 0.017
+   }
+  },
+  {
+   "target": "train-07",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 730.0,
+   "total": 0.4248,
+   "scatter": 0.0085,
+   "ch": {
+    "density": 1.426,
+    "phi2": 0.172,
+    "pm1": 0.087,
+    "pm2": 0.014
+   }
+  },
+  {
+   "target": "train-07",
+   "tag": "centre",
+   "phi1": -30.0,
+   "t": 1500.0,
+   "total": 0.6068,
+   "scatter": 0.0078,
+   "ch": {
+    "density": 2.015,
+    "phi2": 0.289,
+    "pm1": 0.104,
+    "pm2": 0.02
+   }
+  }
+ ]
+}

@@ -1,0 +1,953 @@
+{
+ "root": "./runs/val02",
+ "criteria": "position within 2 deg and time within x1.25",
+ "targets": [
+  {
+   "target": "val-00",
+   "phi1_prog_deg": -47.1,
+   "t_end_myr": 36.0,
+   "stratum": "short"
+  },
+  {
+   "target": "val-01",
+   "phi1_prog_deg": -21.1,
+   "t_end_myr": 48.0,
+   "stratum": "short"
+  },
+  {
+   "target": "val-02",
+   "phi1_prog_deg": -37.4,
+   "t_end_myr": 66.0,
+   "stratum": "short"
+  },
+  {
+   "target": "val-03",
+   "phi1_prog_deg": -10.7,
+   "t_end_myr": 101.0,
+   "stratum": "short"
+  },
+  {
+   "target": "val-04",
+   "phi1_prog_deg": -33.1,
+   "t_end_myr": 105.0,
+   "stratum": "middle"
+  },
+  {
+   "target": "val-05",
+   "phi1_prog_deg": -29.5,
+   "t_end_myr": 188.0,
+   "stratum": "middle"
+  },
+  {
+   "target": "val-06",
+   "phi1_prog_deg": -14.1,
+   "t_end_myr": 225.0,
+   "stratum": "middle"
+  },
+  {
+   "target": "val-07",
+   "phi1_prog_deg": -14.0,
+   "t_end_myr": 317.0,
+   "stratum": "middle"
+  },
+  {
+   "target": "val-08",
+   "phi1_prog_deg": -45.7,
+   "t_end_myr": 412.0,
+   "stratum": "long"
+  },
+  {
+   "target": "val-09",
+   "phi1_prog_deg": -33.3,
+   "t_end_myr": 595.0,
+   "stratum": "long"
+  },
+  {
+   "target": "val-10",
+   "phi1_prog_deg": -49.6,
+   "t_end_myr": 824.0,
+   "stratum": "long"
+  },
+  {
+   "target": "val-11",
+   "phi1_prog_deg": -46.3,
+   "t_end_myr": 1121.0,
+   "stratum": "long"
+  }
+ ],
+ "arms": {
+  "candidate-run01": {
+   "trials": 36,
+   "no_answer": 2,
+   "timed_out": 3,
+   "invalid_attempts": 8,
+   "both": [
+    20,
+    36
+   ],
+   "position": [
+    26,
+    36
+   ],
+   "time": [
+    24,
+    36
+   ],
+   "time_by_stratum": {
+    "short": [
+     7,
+     12
+    ],
+    "middle": [
+     8,
+     12
+    ],
+    "long": [
+     9,
+     12
+    ]
+   },
+   "both_by_stratum": {
+    "short": [
+     6,
+     12
+    ],
+    "middle": [
+     7,
+     12
+    ],
+    "long": [
+     7,
+     12
+    ]
+   },
+   "too_long": 6,
+   "too_short": 4,
+   "median_submitted_over_true": 1.0652490131419978,
+   "median_error_factor": 1.1130982032147927,
+   "median_error_factor_of_misses": 1.3810523832394284,
+   "median_abs_position_error_deg": 0.9,
+   "answered_only": {
+    "both": [
+     20,
+     34
+    ],
+    "position": [
+     26,
+     34
+    ],
+    "time": [
+     24,
+     34
+    ]
+   },
+   "time_direction_by_stratum": {
+    "short": {
+     "too_long": 3,
+     "too_short": 1,
+     "median_submitted_over_true": 1.2376
+    },
+    "middle": {
+     "too_long": 2,
+     "too_short": 1,
+     "median_submitted_over_true": 1.0638
+    },
+    "long": {
+     "too_long": 1,
+     "too_short": 2,
+     "median_submitted_over_true": 1.0339186621780265
+    }
+   },
+   "tokens_total": 5018400,
+   "tokens_median": 119432,
+   "median_distinct_times_tried": 6.0,
+   "time_misses": 12,
+   "time_misses_never_tried_true_time": 6,
+   "time_misses_tried_but_not_chosen": 6,
+   "time_misses_where_best_tried_was_right": 1,
+   "targets_by_repeats_right_both": {
+    "1/3": 6,
+    "2/3": 4,
+    "3/3": 2
+   },
+   "targets_by_repeats_right_time_ok": {
+    "1/3": 3,
+    "2/3": 6,
+    "3/3": 3
+   }
+  },
+  "candidate-run02": {
+   "trials": 36,
+   "no_answer": 0,
+   "timed_out": 0,
+   "invalid_attempts": 5,
+   "both": [
+    20,
+    36
+   ],
+   "position": [
+    27,
+    36
+   ],
+   "time": [
+    24,
+    36
+   ],
+   "time_by_stratum": {
+    "short": [
+     5,
+     12
+    ],
+    "middle": [
+     9,
+     12
+    ],
+    "long": [
+     10,
+     12
+    ]
+   },
+   "both_by_stratum": {
+    "short": [
+     4,
+     12
+    ],
+    "middle": [
+     8,
+     12
+    ],
+    "long": [
+     8,
+     12
+    ]
+   },
+   "too_long": 9,
+   "too_short": 3,
+   "median_submitted_over_true": 1.08396745338594,
+   "median_error_factor": 1.124985937675779,
+   "median_error_factor_of_misses": 1.8806247578014421,
+   "median_abs_position_error_deg": 0.95,
+   "answered_only": {
+    "both": [
+     20,
+     36
+    ],
+    "position": [
+     27,
+     36
+    ],
+    "time": [
+     24,
+     36
+    ]
+   },
+   "time_direction_by_stratum": {
+    "short": {
+     "too_long": 7,
+     "too_short": 0,
+     "median_submitted_over_true": 1.5957394085501555
+    },
+    "middle": {
+     "too_long": 2,
+     "too_short": 1,
+     "median_submitted_over_true": 1.0638
+    },
+    "long": {
+     "too_long": 0,
+     "too_short": 2,
+     "median_submitted_over_true": 1.0671669410171962
+    }
+   },
+   "tokens_total": 4889785,
+   "tokens_median": 133010,
+   "median_distinct_times_tried": 6.0,
+   "time_misses": 12,
+   "time_misses_never_tried_true_time": 10,
+   "time_misses_tried_but_not_chosen": 2,
+   "time_misses_where_best_tried_was_right": 0,
+   "targets_by_repeats_right_both": {
+    "0/3": 1,
+    "1/3": 4,
+    "2/3": 5,
+    "3/3": 2
+   },
+   "targets_by_repeats_right_time_ok": {
+    "0/3": 1,
+    "1/3": 4,
+    "2/3": 1,
+    "3/3": 6
+   }
+  },
+  "initial": {
+   "trials": 36,
+   "no_answer": 4,
+   "timed_out": 6,
+   "invalid_attempts": 2,
+   "both": [
+    17,
+    36
+   ],
+   "position": [
+    21,
+    36
+   ],
+   "time": [
+    20,
+    36
+   ],
+   "time_by_stratum": {
+    "short": [
+     4,
+     12
+    ],
+    "middle": [
+     8,
+     12
+    ],
+    "long": [
+     8,
+     12
+    ]
+   },
+   "both_by_stratum": {
+    "short": [
+     3,
+     12
+    ],
+    "middle": [
+     7,
+     12
+    ],
+    "long": [
+     7,
+     12
+    ]
+   },
+   "too_long": 9,
+   "too_short": 3,
+   "median_submitted_over_true": 1.0808185139050865,
+   "median_error_factor": 1.1268878338148833,
+   "median_error_factor_of_misses": 1.786926573757299,
+   "median_abs_position_error_deg": 1.3,
+   "answered_only": {
+    "both": [
+     17,
+     32
+    ],
+    "position": [
+     21,
+     32
+    ],
+    "time": [
+     20,
+     32
+    ]
+   },
+   "time_direction_by_stratum": {
+    "short": {
+     "too_long": 4,
+     "too_short": 1,
+     "median_submitted_over_true": 1.1111
+    },
+    "middle": {
+     "too_long": 2,
+     "too_short": 1,
+     "median_submitted_over_true": 1.0638
+    },
+    "long": {
+     "too_long": 3,
+     "too_short": 1,
+     "median_submitted_over_true": 1.037632362641027
+    }
+   },
+   "tokens_total": 6657289,
+   "tokens_median": 160307,
+   "median_distinct_times_tried": 6.0,
+   "time_misses": 16,
+   "time_misses_never_tried_true_time": 12,
+   "time_misses_tried_but_not_chosen": 4,
+   "time_misses_where_best_tried_was_right": 2,
+   "targets_by_repeats_right_both": {
+    "0/3": 3,
+    "1/3": 3,
+    "2/3": 4,
+    "3/3": 2
+   },
+   "targets_by_repeats_right_time_ok": {
+    "0/3": 2,
+    "1/3": 3,
+    "2/3": 4,
+    "3/3": 3
+   }
+  },
+  "nelder-mead": {
+   "trials": 12,
+   "no_answer": 0,
+   "timed_out": 0,
+   "invalid_attempts": 0,
+   "both": [
+    4,
+    12
+   ],
+   "position": [
+    8,
+    12
+   ],
+   "time": [
+    6,
+    12
+   ],
+   "time_by_stratum": {
+    "short": [
+     1,
+     4
+    ],
+    "middle": [
+     2,
+     4
+    ],
+    "long": [
+     3,
+     4
+    ]
+   },
+   "both_by_stratum": {
+    "short": [
+     1,
+     4
+    ],
+    "middle": [
+     2,
+     4
+    ],
+    "long": [
+     1,
+     4
+    ]
+   },
+   "too_long": 3,
+   "too_short": 3,
+   "median_submitted_over_true": 1.21204256113389,
+   "median_error_factor": 1.268357023925163,
+   "median_error_factor_of_misses": 1.6665535040793806,
+   "median_abs_position_error_deg": 1.0594999999999999,
+   "answered_only": {
+    "both": [
+     4,
+     12
+    ],
+    "position": [
+     8,
+     12
+    ],
+    "time": [
+     6,
+     12
+    ]
+   },
+   "time_direction_by_stratum": {
+    "short": {
+     "too_long": 3,
+     "too_short": 0,
+     "median_submitted_over_true": 1.5154485375623943
+    },
+    "middle": {
+     "too_long": 0,
+     "too_short": 2,
+     "median_submitted_over_true": 0.8421500697619161
+    },
+    "long": {
+     "too_long": 0,
+     "too_short": 1,
+     "median_submitted_over_true": 1.1073511096305453
+    }
+   },
+   "targets_by_repeats_right_both": {
+    "0/1": 8,
+    "1/1": 4
+   },
+   "targets_by_repeats_right_time_ok": {
+    "0/1": 6,
+    "1/1": 6
+   }
+  },
+  "random": {
+   "trials": 12,
+   "no_answer": 0,
+   "timed_out": 0,
+   "invalid_attempts": 0,
+   "both": [
+    0,
+    12
+   ],
+   "position": [
+    4,
+    12
+   ],
+   "time": [
+    2,
+    12
+   ],
+   "time_by_stratum": {
+    "short": [
+     2,
+     4
+    ],
+    "middle": [
+     0,
+     4
+    ],
+    "long": [
+     0,
+     4
+    ]
+   },
+   "both_by_stratum": {
+    "short": [
+     0,
+     4
+    ],
+    "middle": [
+     0,
+     4
+    ],
+    "long": [
+     0,
+     4
+    ]
+   },
+   "too_long": 3,
+   "too_short": 7,
+   "median_submitted_over_true": 0.7167658194975538,
+   "median_error_factor": 1.5316908407606806,
+   "median_error_factor_of_misses": 1.6870350535166612,
+   "median_abs_position_error_deg": 2.2605,
+   "answered_only": {
+    "both": [
+     0,
+     12
+    ],
+    "position": [
+     4,
+     12
+    ],
+    "time": [
+     2,
+     12
+    ]
+   },
+   "time_direction_by_stratum": {
+    "short": {
+     "too_long": 1,
+     "too_short": 1,
+     "median_submitted_over_true": 1.1000224906791678
+    },
+    "middle": {
+     "too_long": 1,
+     "too_short": 3,
+     "median_submitted_over_true": 0.7167658194975538
+    },
+    "long": {
+     "too_long": 1,
+     "too_short": 3,
+     "median_submitted_over_true": 0.6310035657585462
+    }
+   },
+   "targets_by_repeats_right_both": {
+    "0/1": 12
+   },
+   "targets_by_repeats_right_time_ok": {
+    "0/1": 10,
+    "1/1": 2
+   }
+  }
+ },
+ "versus_initial": {
+  "candidate-run01": {
+   "targets": 12,
+   "both": {
+    "diff": 0.08333333333333333,
+    "lo": -0.1111111111111111,
+    "hi": 0.27777777777777773,
+    "up": 6,
+    "same": 2,
+    "down": 4
+   },
+   "time": {
+    "diff": 0.1111111111111111,
+    "lo": -0.0555555555555556,
+    "hi": 0.27777777777777785,
+    "up": 6,
+    "same": 3,
+    "down": 3
+   },
+   "position": {
+    "diff": 0.13888888888888892,
+    "lo": -0.05555555555555555,
+    "hi": 0.3333333333333333,
+    "up": 6,
+    "same": 3,
+    "down": 3
+   }
+  },
+  "candidate-run02": {
+   "targets": 12,
+   "both": {
+    "diff": 0.08333333333333333,
+    "lo": -0.13888888888888887,
+    "hi": 0.2777777777777778,
+    "up": 6,
+    "same": 3,
+    "down": 3
+   },
+   "time": {
+    "diff": 0.1111111111111111,
+    "lo": -0.16666666666666666,
+    "hi": 0.3888888888888889,
+    "up": 7,
+    "same": 1,
+    "down": 4
+   },
+   "position": {
+    "diff": 0.16666666666666666,
+    "lo": -0.027777777777777804,
+    "hi": 0.3611111111111111,
+    "up": 6,
+    "same": 5,
+    "down": 1
+   }
+  },
+  "nelder-mead": {
+   "targets": 12,
+   "both": {
+    "diff": -0.13888888888888887,
+    "lo": -0.3333333333333333,
+    "hi": 0.0277777777777778,
+    "up": 2,
+    "same": 5,
+    "down": 5
+   },
+   "time": {
+    "diff": -0.055555555555555546,
+    "lo": -0.2222222222222222,
+    "hi": 0.11111111111111112,
+    "up": 3,
+    "same": 5,
+    "down": 4
+   },
+   "position": {
+    "diff": 0.08333333333333337,
+    "lo": -0.22222222222222218,
+    "hi": 0.3888888888888889,
+    "up": 5,
+    "same": 4,
+    "down": 3
+   }
+  },
+  "random": {
+   "targets": 12,
+   "both": {
+    "diff": -0.47222222222222215,
+    "lo": -0.6666666666666666,
+    "hi": -0.27777777777777773,
+    "up": 0,
+    "same": 3,
+    "down": 9
+   },
+   "time": {
+    "diff": -0.38888888888888884,
+    "lo": -0.638888888888889,
+    "hi": -0.11111111111111106,
+    "up": 1,
+    "same": 3,
+    "down": 8
+   },
+   "position": {
+    "diff": -0.24999999999999997,
+    "lo": -0.5555555555555555,
+    "hi": 0.05555555555555557,
+    "up": 3,
+    "same": 3,
+    "down": 6
+   }
+  }
+ },
+ "per_target": {
+  "val-00": {
+   "candidate-run01": [
+    "-0.9deg x1.39",
+    "-0.9deg x1.25 OK",
+    "+3.1deg x1.25"
+   ],
+   "candidate-run02": [
+    "+0.1deg x1.53",
+    "+19.1deg x25.00",
+    "+0.1deg x1.67"
+   ],
+   "initial": [
+    "none",
+    "+0.6deg x0.56",
+    "+2.1deg x1.11"
+   ],
+   "nelder-mead": [
+    "-0.7deg x2.21"
+   ],
+   "random": [
+    "+10.6deg x1.22"
+   ]
+  },
+  "val-01": {
+   "candidate-run01": [
+    "none",
+    "+18.1deg x16.67",
+    "+1.1deg x0.83 OK"
+   ],
+   "candidate-run02": [
+    "+6.1deg x4.17",
+    "+1.1deg x0.94 OK",
+    "-0.9deg x4.17"
+   ],
+   "initial": [
+    "+5.6deg x7.08",
+    "+6.1deg x5.21",
+    "none"
+   ],
+   "nelder-mead": [
+    "+0.5deg x1.72"
+   ],
+   "random": [
+    "-2.1deg x5.11"
+   ]
+  },
+  "val-02": {
+   "candidate-run01": [
+    "-0.6deg x0.91 OK",
+    "+1.4deg x1.09 OK",
+    "-2.6deg x0.76"
+   ],
+   "candidate-run02": [
+    "-0.6deg x1.06 OK",
+    "-0.1deg x1.06 OK",
+    "+2.4deg x0.91"
+   ],
+   "initial": [
+    "+7.4deg x3.48",
+    "none",
+    "+2.4deg x2.42"
+   ],
+   "nelder-mead": [
+    "+3.6deg x1.34"
+   ],
+   "random": [
+    "-2.3deg x0.61"
+   ]
+  },
+  "val-03": {
+   "candidate-run01": [
+    "+0.7deg x1.19 OK",
+    "+0.7deg x1.29",
+    "+0.7deg x1.24 OK"
+   ],
+   "candidate-run02": [
+    "-6.3deg x4.95",
+    "+8.7deg x3.96",
+    "+0.7deg x1.19 OK"
+   ],
+   "initial": [
+    "-1.3deg x1.09 OK",
+    "-0.3deg x1.09 OK",
+    "-1.3deg x0.99 OK"
+   ],
+   "nelder-mead": [
+    "+1.3deg x1.22 OK"
+   ],
+   "random": [
+    "-5.5deg x0.99"
+   ]
+  },
+  "val-04": {
+   "candidate-run01": [
+    "-2.9deg x1.05",
+    "-0.9deg x1.14 OK",
+    "+3.1deg x1.29"
+   ],
+   "candidate-run02": [
+    "+1.1deg x1.57",
+    "-1.9deg x0.95 OK",
+    "+3.1deg x1.33"
+   ],
+   "initial": [
+    "+0.1deg x1.22 OK",
+    "+3.1deg x1.24",
+    "-0.4deg x1.00 OK"
+   ],
+   "nelder-mead": [
+    "-1.1deg x1.24 OK"
+   ],
+   "random": [
+    "-0.6deg x4.15"
+   ]
+  },
+  "val-05": {
+   "candidate-run01": [
+    "-0.5deg x1.06 OK",
+    "-0.5deg x1.06 OK",
+    "-0.5deg x1.06 OK"
+   ],
+   "candidate-run02": [
+    "-0.5deg x1.06 OK",
+    "-0.6deg x1.12 OK",
+    "-0.5deg x1.06 OK"
+   ],
+   "initial": [
+    "-0.7deg x1.05 OK",
+    "-0.5deg x1.06 OK",
+    "+1.5deg x1.06 OK"
+   ],
+   "nelder-mead": [
+    "-0.5deg x0.92 OK"
+   ],
+   "random": [
+    "+5.2deg x0.70"
+   ]
+  },
+  "val-06": {
+   "candidate-run01": [
+    "+0.1deg x1.07 OK",
+    "-0.9deg x1.11 OK",
+    "+0.1deg x0.67"
+   ],
+   "candidate-run02": [
+    "-0.9deg x0.89 OK",
+    "-0.9deg x1.11 OK",
+    "+2.1deg x0.89"
+   ],
+   "initial": [
+    "-0.9deg x0.98 OK",
+    "+4.1deg x1.78",
+    "-10.9deg x1.33"
+   ],
+   "nelder-mead": [
+    "-0.9deg x0.77"
+   ],
+   "random": [
+    "-1.8deg x0.52"
+   ]
+  },
+  "val-07": {
+   "candidate-run01": [
+    "-0.5deg x1.32",
+    "-0.5deg x0.95 OK",
+    "none"
+   ],
+   "candidate-run02": [
+    "-1.0deg x0.63",
+    "-1.0deg x1.10 OK",
+    "+0.0deg x1.01 OK"
+   ],
+   "initial": [
+    "+1.0deg x0.79",
+    "none",
+    "+1.0deg x1.07 OK"
+   ],
+   "nelder-mead": [
+    "-1.0deg x0.55"
+   ],
+   "random": [
+    "-1.5deg x0.73"
+   ]
+  },
+  "val-08": {
+   "candidate-run01": [
+    "+0.7deg x1.04 OK",
+    "+2.7deg x0.73",
+    "-1.3deg x0.49"
+   ],
+   "candidate-run02": [
+    "+0.7deg x0.49",
+    "+0.7deg x0.58",
+    "-0.3deg x1.21 OK"
+   ],
+   "initial": [
+    "+0.7deg x1.04 OK",
+    "-0.3deg x1.80",
+    "+0.7deg x0.97 OK"
+   ],
+   "nelder-mead": [
+    "+0.7deg x1.24 OK"
+   ],
+   "random": [
+    "+1.0deg x0.69"
+   ]
+  },
+  "val-09": {
+   "candidate-run01": [
+    "+3.3deg x1.08",
+    "+0.3deg x1.09 OK",
+    "+2.3deg x1.04"
+   ],
+   "candidate-run02": [
+    "-1.7deg x1.09 OK",
+    "+3.3deg x1.06",
+    "+1.3deg x1.08 OK"
+   ],
+   "initial": [
+    "+1.3deg x1.18 OK",
+    "+3.3deg x0.67",
+    "+1.3deg x1.14 OK"
+   ],
+   "nelder-mead": [
+    "-2.3deg x1.20"
+   ],
+   "random": [
+    "+2.2deg x1.30"
+   ]
+  },
+  "val-10": {
+   "candidate-run01": [
+    "-0.4deg x1.46",
+    "-0.4deg x0.97 OK",
+    "-0.4deg x0.92 OK"
+   ],
+   "candidate-run02": [
+    "-0.4deg x0.92 OK",
+    "-0.4deg x1.04 OK",
+    "-2.4deg x1.15"
+   ],
+   "initial": [
+    "-2.4deg x1.03",
+    "-1.4deg x1.27",
+    "-0.4deg x0.97 OK"
+   ],
+   "nelder-mead": [
+    "+4.6deg x0.62"
+   ],
+   "random": [
+    "+13.6deg x0.15"
+   ]
+  },
+  "val-11": {
+   "candidate-run01": [
+    "+1.3deg x1.03 OK",
+    "-1.2deg x1.12 OK",
+    "-1.7deg x0.98 OK"
+   ],
+   "candidate-run02": [
+    "+1.3deg x1.19 OK",
+    "+1.3deg x1.16 OK",
+    "-0.7deg x1.03 OK"
+   ],
+   "initial": [
+    "+0.3deg x1.03 OK",
+    "-0.7deg x1.03 OK",
+    "-3.7deg x1.34"
+   ],
+   "nelder-mead": [
+    "-2.5deg x1.02"
+   ],
+   "random": [
+    "+12.4deg x0.57"
+   ]
+  }
+ }
+}
