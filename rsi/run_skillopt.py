@@ -14,8 +14,10 @@ private/llm.key). ROLLOUT_REPEATS sets how often each target is attempted per ro
 SELECT_TARGETS lists the gate's targets (default select-00..03; run 03 uses strat-00..07).
 FEEDBACK=diagnostic (run 04) adds search diagnostics to the verified outcome the optimizer
 reads: how widely the dissolution time was sampled, how close the nearest and the
-best-scoring evaluations came to the truth, and which kind of failure it was. All of it is
-relative to the truth, never the true values. MAX_SKILL_CHARS caps the Skill length: the
+best-scoring evaluations came to the truth, and which kind of failure it was. From run 05 it
+also flags a flat sweep: several dissolution times tried at one position far from the truth,
+all scoring poorly and alike. All of it is relative to the truth, never the true values.
+MAX_SKILL_CHARS caps the Skill length: the
 optimizer is told the cap, and a longer candidate is scored as failing every gate item
 without running it.
 """
@@ -42,6 +44,30 @@ SELECT = [f"{target}-r{r}" for r in range(1, REPEATS + 1) for target in SELECT_T
 FEEDBACK = os.environ.get("FEEDBACK", "outcome")
 MAX_SKILL_CHARS = int(os.environ.get("MAX_SKILL_CHARS", "0"))
 LOG_TOLERANCE = math.log(1.25)
+# A sweep counts as flat when its best score is still poor and the scores barely differ.
+FLAT_SWEEP_MIN_SCORE = 0.3
+FLAT_SWEEP_RELATIVE_SPREAD = 0.5
+FLAT_SWEEP_POSITION_OFFSET = 3.0
+
+
+def flat_sweeps(rows, truth):
+    by_position = {}
+    for row in rows:
+        by_position.setdefault(round(row["phi1_prog_deg"], 1), []).append(row)
+    notes = []
+    for position, group in sorted(by_position.items()):
+        scores = [row["search"]["total"] for row in group]
+        offset = position - truth["phi1_prog_deg"]
+        if (len({row["t_end_myr"] for row in group}) >= 3 and min(scores) >= FLAT_SWEEP_MIN_SCORE
+                and max(scores) - min(scores) < FLAT_SWEEP_RELATIVE_SPREAD * min(scores)
+                and abs(offset) > FLAT_SWEEP_POSITION_OFFSET):
+            notes.append(f"{len(group)} dissolution times tried at a position {offset:+.1f} deg from the truth "
+                         f"all scored between {min(scores):.2f} and {max(scores):.2f}")
+    if not notes:
+        return ""
+    return (" Flat sweep: " + "; ".join(notes) + ". Good fits on these targets score below about 0.1, so a sweep "
+            "along the dissolution time that stays flat and poor was made at the wrong position: there the time "
+            "axis carries almost no information, and the position has to be moved before the time is refined.")
 
 
 def diagnostics(trial, target):
@@ -74,7 +100,7 @@ def diagnostics(trial, target):
             f"({'within' if nearest_ok else 'OUTSIDE'} the factor-1.25 tolerance). "
             f"Nearest position tried: {min(abs(o) for o in offsets):.1f} deg from the truth. "
             f"Best-scoring evaluation (number {best + 1}): position {offsets[best]:+.1f} deg, "
-            f"time x{ratio[best]:.2f} of the truth. Analysis: {kind}.")
+            f"time x{ratio[best]:.2f} of the truth. Analysis: {kind}." + flat_sweeps(rows, truth))
 
 
 def conversation(trial, result, target):
