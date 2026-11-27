@@ -11,6 +11,7 @@ Run from the repository root, with the evaluation service (kit/eval_server.py) r
 The optimizer uses the same model, endpoint and key as the agent (LLM_MODEL, LLM_BASE_URL,
 private/llm.key). ROLLOUT_REPEATS sets how often each target is attempted per rollout:
 1 for run 01, 2 (default) from run 02. EVAL_BUDGET is the forward-model budget per trial.
+SELECT_TARGETS lists the gate's targets (default select-00..03; run 03 uses strat-00..07).
 """
 import json
 import os
@@ -29,7 +30,8 @@ BASE_URL = os.environ.get("LLM_BASE_URL", "https://api.scnet.cn/api/llm/v1")
 REPEATS = int(os.environ.get("ROLLOUT_REPEATS", "2"))
 BUDGET = int(os.environ.get("EVAL_BUDGET", "10"))
 TRAIN = [f"train-{i:02d}-r{r}" for r in range(1, REPEATS + 1) for i in range(8)]
-SELECT = [f"select-{i:02d}-r{r}" for r in range(1, REPEATS + 1) for i in range(4)]
+SELECT_TARGETS = os.environ.get("SELECT_TARGETS", "select-00 select-01 select-02 select-03").split()
+SELECT = [f"{target}-r{r}" for r in range(1, REPEATS + 1) for target in SELECT_TARGETS]
 
 
 def conversation(trial, result):

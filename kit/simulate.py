@@ -76,7 +76,8 @@ def simulate(phi1_prog, t_end_myr, seed):
     stream = mockstream.dissolved_fardal_stream(s['ham'], orbit, prog_mass=mass,
                                                 t_disrupt=t_disrupt, release_every=1, seed=int(seed))
     n_trim = int(abs(t_disrupt/(orbit.t[1]-orbit.t[0])))
-    stream = stream[:-2*n_trim]
+    if n_trim:  # with t_end = 0 nothing was released after disruption
+        stream = stream[:-2*n_trim]
     out = np.hstack((stream.pos.xyz.to(u.kpc).value.T, stream.vel.d_xyz.to(u.km/u.s).value.T))
     assert np.isfinite(out).all()
     return out

@@ -66,6 +66,22 @@ if __name__ == '__main__':
         (PRIVATE/'targets/truth.json').write_text(json.dumps(truth, indent=1))
         with Pool(12) as pool:
             print(pool.map(make_target, jobs))
+    elif sys.argv[1] == 'strat':
+        # 8 selection targets for the SkillOpt gate (run 03), one per log-spaced stratum of
+        # dissolution time; the original 4 selection targets are mostly above 1000 Myr.
+        rng = np.random.RandomState(20261128)
+        truth = json.loads((PRIVATE/'targets/truth.json').read_text())
+        edges = np.linspace(np.log(30.), np.log(1200.), 9)
+        jobs = []
+        for i in range(8):
+            name = 'strat-{:02d}'.format(i)
+            phi1 = float(np.round(rng.uniform(-55., -5.), 1))
+            t_end = float(np.round(np.exp(rng.uniform(edges[i], edges[i+1])), 0))
+            truth[name] = dict(role='select', phi1_prog_deg=phi1, t_end_myr=t_end)
+            jobs.append((name, phi1, t_end))
+        (PRIVATE/'targets/truth.json').write_text(json.dumps(truth, indent=1))
+        with Pool(8) as pool:
+            print(pool.map(make_target, jobs))
     else:
         jobs = [(t, a, b) for t in ('gd1-real', 'calib-00') for a in GRID_PHI1 for b in GRID_T]
         with Pool(12) as pool:
