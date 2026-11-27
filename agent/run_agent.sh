@@ -1,8 +1,9 @@
 #!/bin/bash
 # One PenguinHarness trial: the agent tunes two forward-model parameters for one target.
 #   agent/run_agent.sh <run_dir> <target> <skill_file> <budget> [<export_dir>]
-# The agent runs as the unprivileged user pwagent in a mount namespace without /mnt, and
-# reaches the forward model only through the evaluation service (kit/eval_server.py).
+# The agent runs as the unprivileged user pwagent in a mount namespace where /mnt is empty,
+# /tmp is private to the trial and /home/pwagent/trials shows only the trial's own directory,
+# and reaches the forward model only through the evaluation service (kit/eval_server.py).
 #
 # Settings, all optional (environment):
 #   PENGUIN_PREFIX   PenguinHarness install made by agent/install.sh (default /opt/gd1-rsi-penguin)
@@ -15,7 +16,10 @@
 #   HTTPS_PROXY      handed to the agent when set
 # The API key is read from private/llm.key.
 set -u
-RUN="$1"; TARGET="$2"; SKILL="$3"; BUDGET="$4"; EXPORT="${5:-}"
+# Absolute paths: the evaluation service and the scorer run from kit/.
+RUN=$(realpath -m "$1"); TARGET="$2"; SKILL=$(realpath -m "$3"); BUDGET="$4"
+EXPORT="${5:-}"
+[ -n "$EXPORT" ] && EXPORT=$(realpath -m "$EXPORT")
 B=$(cd "$(dirname "$0")/.." && pwd)
 P=${PENGUIN_PREFIX:-/opt/gd1-rsi-penguin}
 PY=${KIT_PYTHON:-python}
@@ -69,7 +73,9 @@ EOF
   sudo -u pwagent ln -s $P/node $A/prefix/node
   sudo -u pwagent ln -s $P/bin $A/prefix/bin
   rm -rf $T
-  sudo unshare -m bash -c "mount -t tmpfs tmpfs /mnt && exec sudo -u pwagent -H env -i HOME=/home/pwagent \
+  sudo unshare -m bash -c "mount -t tmpfs tmpfs /mnt && mount -t tmpfs tmpfs /tmp \
+    && mkdir /mnt/own && mount --bind $A /mnt/own && mount -t tmpfs tmpfs /home/pwagent/trials \
+    && mkdir -p $A && mount --move /mnt/own $A && exec sudo -u pwagent -H env -i HOME=/home/pwagent \
     PATH=/usr/local/bin:/usr/bin:/bin LANG=C.UTF-8 PENGUIN_HOME=$A/home PB_PREFIX=$A/prefix PB_LOGS=$A/logs \
     PB_PROJECT=default_project PB_AGENT=default_agent PB_PROVIDER=llm PB_MODEL=$MODEL PB_THINKING=high \
     PB_TIMEOUT=${TIMEOUT}s PB_ABORT_WAIT=60 PB_MAX_TURNS=$MAX_TURNS NO_PROXY=127.0.0.1,localhost $PROXY_ENV \

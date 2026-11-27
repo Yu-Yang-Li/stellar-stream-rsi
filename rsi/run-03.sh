@@ -34,6 +34,6 @@ for s in 1 2 3; do
 done
 bash agent/run_validation.sh val04 10 3 $SKILLS
 for skill in $SKILLS; do for r in 1 2 3 4 5; do echo "$skill $r"; done; done > runs/real04-jobs.txt
-xargs -P ${PARALLEL:-9} -L 1 bash -c 'bash agent/run_agent.sh runs/real04/$0/r$1 gd1-real skills/$0.md 10 > runs/real04-$0-r$1.log 2>&1' \
+xargs -P ${PARALLEL:-9} -L 1 bash -c 'bash '$B'/agent/run_agent.sh '$B'/runs/real04/$0/r$1 gd1-real '$B'/skills/$0.md 10 > '$B'/runs/real04-$0-r$1.log 2>&1' \
   < runs/real04-jobs.txt
 date -Is > runs/run-03-FINISHED

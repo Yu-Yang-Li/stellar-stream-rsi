@@ -28,7 +28,7 @@ fi
 STEPS=$(python3 - $O <<'EOF'
 import glob, json, sys
 records = [json.load(open(p)) for p in sorted(glob.glob(sys.argv[1] + '/steps/step_*/step_record.json'))]
-accepted = [r['step'] for r in records if r.get('action') == 'accept']
+accepted = [r['step'] for r in records if str(r.get('action', '')).startswith('accept')]
 if not accepted and records:
     accepted = [max(records, key=lambda r: r.get('candidate_gate_score') or 0)['step']]
 print(' '.join(str(s) for s in accepted))
@@ -42,6 +42,6 @@ done
 echo "checking: $SKILLS"
 bash agent/run_validation.sh val05 10 3 $SKILLS
 for skill in $SKILLS; do for r in 1 2 3 4 5; do echo "$skill $r"; done; done > runs/real05-jobs.txt
-xargs -P ${PARALLEL:-9} -L 1 bash -c 'bash agent/run_agent.sh runs/real05/$0/r$1 gd1-real skills/$0.md 10 > runs/real05-$0-r$1.log 2>&1' \
+xargs -P ${PARALLEL:-9} -L 1 bash -c 'bash '$B'/agent/run_agent.sh '$B'/runs/real05/$0/r$1 gd1-real '$B'/skills/$0.md 10 > '$B'/runs/real05-$0-r$1.log 2>&1' \
   < runs/real05-jobs.txt
 date -Is > runs/run-04-FINISHED
