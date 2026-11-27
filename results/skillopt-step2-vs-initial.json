@@ -178,7 +178,7 @@
     "3/3": 6
    }
   },
-  "run04-step2-b10": {
+  "skillopt-step2-b10": {
    "trials": 36,
    "no_answer": 0,
    "timed_out": 0,
@@ -279,7 +279,7 @@
   }
  },
  "versus_initial": {
-  "run04-step2-b10 minus initial-b10": {
+  "skillopt-step2-b10 minus initial-b10": {
    "targets": 12,
    "both": {
     "diff": 0.19444444444444442,
@@ -314,7 +314,7 @@
     "+0.1deg x1.11 OK",
     "+4.1deg x2.78"
    ],
-   "run04-step2-b10": [
+   "skillopt-step2-b10": [
     "+0.1deg x0.89 OK",
     "+0.1deg x1.00 OK",
     "+0.1deg x1.06 OK"
@@ -326,7 +326,7 @@
     "+3.1deg x5.21",
     "+1.1deg x1.04 OK"
    ],
-   "run04-step2-b10": [
+   "skillopt-step2-b10": [
     "+1.1deg x1.19 OK",
     "-0.4deg x1.19 OK",
     "+1.1deg x1.25 OK"
@@ -338,7 +338,7 @@
     "none",
     "-2.6deg x0.91"
    ],
-   "run04-step2-b10": [
+   "skillopt-step2-b10": [
     "-0.6deg x1.06 OK",
     "-0.1deg x1.00 OK",
     "-0.6deg x1.06 OK"
@@ -350,7 +350,7 @@
     "+5.7deg x5.94",
     "+4.2deg x1.29"
    ],
-   "run04-step2-b10": [
+   "skillopt-step2-b10": [
     "+0.4deg x1.29",
     "-0.8deg x1.49",
     "-0.3deg x1.05 OK"
@@ -362,7 +362,7 @@
     "-0.9deg x1.90",
     "+0.1deg x1.76"
    ],
-   "run04-step2-b10": [
+   "skillopt-step2-b10": [
     "-0.4deg x1.19 OK",
     "+0.1deg x1.05 OK",
     "-1.5deg x1.16 OK"
@@ -374,7 +374,7 @@
     "-0.5deg x1.09 OK",
     "-0.5deg x1.06 OK"
    ],
-   "run04-step2-b10": [
+   "skillopt-step2-b10": [
     "-0.5deg x1.01 OK",
     "-0.5deg x1.03 OK",
     "-0.5deg x0.93 OK"
@@ -386,7 +386,7 @@
     "+1.1deg x0.98 OK",
     "-5.9deg x0.44"
    ],
-   "run04-step2-b10": [
+   "skillopt-step2-b10": [
     "-1.9deg x0.93 OK",
     "+0.0deg x0.96 OK",
     "-0.9deg x1.00 OK"
@@ -398,7 +398,7 @@
     "-3.0deg x1.10",
     "+2.0deg x0.95 OK"
    ],
-   "run04-step2-b10": [
+   "skillopt-step2-b10": [
     "-4.0deg x0.95",
     "+2.0deg x1.05 OK",
     "-1.0deg x0.90 OK"
@@ -410,7 +410,7 @@
     "+0.7deg x1.04 OK",
     "+0.7deg x1.07 OK"
    ],
-   "run04-step2-b10": [
+   "skillopt-step2-b10": [
     "-0.3deg x1.17 OK",
     "+0.2deg x0.97 OK",
     "-0.3deg x0.92 OK"
@@ -422,7 +422,7 @@
     "+0.3deg x1.09 OK",
     "+0.3deg x1.18 OK"
    ],
-   "run04-step2-b10": [
+   "skillopt-step2-b10": [
     "-0.7deg x1.04 OK",
     "+0.3deg x1.04 OK",
     "+0.3deg x1.01 OK"
@@ -434,7 +434,7 @@
     "-0.4deg x0.97 OK",
     "-0.4deg x0.98 OK"
    ],
-   "run04-step2-b10": [
+   "skillopt-step2-b10": [
     "+3.6deg x0.27",
     "-0.4deg x1.21 OK",
     "-5.4deg x0.79"
@@ -446,7 +446,7 @@
     "+1.3deg x1.25 OK",
     "+1.3deg x1.16 OK"
    ],
-   "run04-step2-b10": [
+   "skillopt-step2-b10": [
     "+15.8deg x0.22",
     "+0.3deg x1.07 OK",
     "+15.3deg x0.18"

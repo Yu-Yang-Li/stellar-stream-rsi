@@ -1,4 +1,4 @@
-# Run 05: continues from the Skill run 04 kept (skills/run04-step2.md). Same as run 04
+# Run 05: continues from the Skill run 04 kept (skills/skillopt-step2.md). Same as run 04
 # (three chained steps, 16 training trials per step, 10 evaluations per trial, gate on
 # strat-00..07 x 2, one edit per step), with the flat-sweep diagnostic in the feedback and the
 # length cap raised to 3000 characters (the starting Skill already has 2478). Started by
@@ -29,5 +29,5 @@ evaluation:
   eval_test: false
 env:
   name: stream_tuning
-  skill_init: skills/run04-step2.md
+  skill_init: skills/skillopt-step2.md
   out_root: runs/skillopt/run-05

@@ -2,7 +2,7 @@
 # Run 05 end to end: three chained SkillOpt steps starting from the Skill run 04 kept, with the
 # flat-sweep diagnostic and a 3000-character cap. Afterwards every Skill the gate accepted (or,
 # if none, the candidate with the highest gate score) runs on the 12 validation targets x 3 and
-# on real GD-1 x 5. The reference is the confirmation run val06 (initial and run04-step2,
+# on real GD-1 x 5. The reference is the confirmation run val06 (initial and skillopt-step2,
 # same budget, targets and isolation). A rerun skips finished trials.
 #   bash rsi/run-05.sh      (KIT_PYTHON, PENGUIN_PREFIX, private/llm.key as in the README)
 set -u

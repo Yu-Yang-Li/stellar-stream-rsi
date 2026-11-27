@@ -1,6 +1,6 @@
-# Run 04: as run 03 (three chained steps, 16 training trials per step, 10 evaluations per
-# trial, gate on strat-00..07 x 2), plus search diagnostics in the optimizer's feedback, one
-# edit per step, and a Skill length cap of 2500 characters. Started by rsi/run-04.sh.
+# The RSI outer loop: three chained steps, 16 training trials per step, 10 evaluations per
+# trial, gate on strat-00..07 x 2, search diagnostics in the optimizer's feedback, one edit
+# per step, and a Skill length cap of 2500 characters. Started by rsi/run_outer_loop.sh.
 _base_: ../../external/SkillOpt/configs/_base_/default.yaml
 model:
   backend: openai_compatible
@@ -28,4 +28,4 @@ evaluation:
 env:
   name: stream_tuning
   skill_init: skills/initial.md
-  out_root: runs/skillopt/run-04
+  out_root: runs/skillopt/outer-loop

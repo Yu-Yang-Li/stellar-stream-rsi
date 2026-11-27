@@ -4,9 +4,9 @@
    "runs/val04/initial-b10",
    "runs/val06/initial-b10"
   ],
-  "run04-step2": [
-   "runs/val05/run04-step2-b10",
-   "runs/val06/run04-step2-b10"
+  "skillopt-step2": [
+   "runs/val05/skillopt-step2-b10",
+   "runs/val06/skillopt-step2-b10"
   ]
  },
  "groups": {
@@ -120,7 +120,7 @@
     18,
     42
    ],
-   "run04_step2": [
+   "skillopt_step2": [
     37,
     48
    ],
@@ -139,7 +139,7 @@
     19,
     20
    ],
-   "run04_step2": [
+   "skillopt_step2": [
     16,
     24
    ],
@@ -158,7 +158,7 @@
     37,
     62
    ],
-   "run04_step2": [
+   "skillopt_step2": [
     53,
     72
    ],
@@ -179,7 +179,7 @@
     10,
     24
    ],
-   "run04_step2": [
+   "skillopt_step2": [
     21,
     24
    ],
@@ -198,7 +198,7 @@
     12,
     12
    ],
-   "run04_step2": [
+   "skillopt_step2": [
     8,
     12
    ],
@@ -217,7 +217,7 @@
     22,
     36
    ],
-   "run04_step2": [
+   "skillopt_step2": [
     29,
     36
    ],
@@ -241,7 +241,7 @@
     1,
     1
    ],
-   "run04-step2": [
+   "skillopt-step2": [
     0,
     1,
     1,
@@ -258,7 +258,7 @@
     0,
     0
    ],
-   "run04-step2": [
+   "skillopt-step2": [
     0,
     1,
     1,
@@ -276,7 +276,7 @@
     0,
     0
    ],
-   "run04-step2": [
+   "skillopt-step2": [
     1,
     1,
     1,
@@ -293,7 +293,7 @@
     0,
     0
    ],
-   "run04-step2": [
+   "skillopt-step2": [
     0,
     0,
     1,
@@ -310,7 +310,7 @@
     0,
     0
    ],
-   "run04-step2": [
+   "skillopt-step2": [
     1,
     1,
     1,
@@ -327,7 +327,7 @@
     1,
     1
    ],
-   "run04-step2": [
+   "skillopt-step2": [
     1,
     1,
     1,
@@ -344,7 +344,7 @@
     1,
     1
    ],
-   "run04-step2": [
+   "skillopt-step2": [
     1,
     1,
     0,
@@ -361,7 +361,7 @@
     1,
     0
    ],
-   "run04-step2": [
+   "skillopt-step2": [
     0,
     0,
     0,
@@ -378,7 +378,7 @@
     1,
     1
    ],
-   "run04-step2": [
+   "skillopt-step2": [
     1,
     1,
     0,
@@ -395,7 +395,7 @@
     1,
     1
    ],
-   "run04-step2": [
+   "skillopt-step2": [
     1,
     0,
     1,
@@ -412,7 +412,7 @@
     1,
     1
    ],
-   "run04-step2": [
+   "skillopt-step2": [
     1,
     0,
     1,
@@ -429,7 +429,7 @@
     1,
     1
    ],
-   "run04-step2": [
+   "skillopt-step2": [
     1,
     0,
     1,
