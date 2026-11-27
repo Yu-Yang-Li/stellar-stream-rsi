@@ -1,8 +1,6 @@
-# Run 04: three chained steps, 16 training trials per step, 10 evaluations per trial, search
-# diagnostics in the optimizer's feedback, one edit per step, a Skill length cap of 2500
-# characters. The gate is off: every candidate becomes the next step's Skill, and the
-# selection rollout on strat-00..07 x 2 is the run's only validation, untouched by any choice.
-# Started by rsi/run-04.sh.
+# Run 04: as run 03 (three chained steps, 16 training trials per step, 10 evaluations per
+# trial, gate on strat-00..07 x 2), plus search diagnostics in the optimizer's feedback, one
+# edit per step, and a Skill length cap of 2500 characters. Started by rsi/run-04.sh.
 _base_: ../../external/SkillOpt/configs/_base_/default.yaml
 model:
   backend: openai_compatible
@@ -24,7 +22,6 @@ optimizer:
   use_slow_update: false
   use_meta_skill: false
 evaluation:
-  use_gate: false
   gate_metric: soft
   sel_env_num: 16
   eval_test: false

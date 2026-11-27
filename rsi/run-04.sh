@@ -1,7 +1,9 @@
 #!/bin/bash
-# Run 04: three chained SkillOpt steps with diagnostic feedback, one edit per step and a
-# 2500-character Skill cap, gate off. The selection rollouts (initial Skill, then each step's
-# Skill, on strat-00..07 x 2) are the only validation. A rerun skips finished trials.
+# Run 04 end to end: SkillOpt as in run 03 with diagnostic feedback, one edit per step and a
+# 2500-character Skill cap. Afterwards every Skill the gate accepted runs on the 12 validation
+# targets x 3 and on real GD-1 x 5; if the gate accepted none, the candidate with the highest
+# gate score does, to check the gate. The initial Skill's numbers come from run 03 (val04,
+# real04), measured with the same budget and targets. A rerun skips finished trials.
 #   bash rsi/run-04.sh      (KIT_PYTHON, PENGUIN_PREFIX, private/llm.key as in the README)
 set -u
 B=$(cd "$(dirname "$0")/.." && pwd)
@@ -23,7 +25,23 @@ if [ ! -f $O/summary.json ]; then
   echo "SkillOpt did not finish, see runs/skillopt-run-04.log" >&2
   exit 1
 fi
-for s in 1 2 3; do
-  [ -f $O/steps/step_000$s/candidate_skill.md ] && cp $O/steps/step_000$s/candidate_skill.md skills/run04-step$s.md
+STEPS=$(python3 - $O <<'EOF'
+import glob, json, sys
+records = [json.load(open(p)) for p in sorted(glob.glob(sys.argv[1] + '/steps/step_*/step_record.json'))]
+accepted = [r['step'] for r in records if r.get('action') == 'accept']
+if not accepted and records:
+    accepted = [max(records, key=lambda r: r.get('candidate_gate_score') or 0)['step']]
+print(' '.join(str(s) for s in accepted))
+EOF
+)
+SKILLS=""
+for s in $STEPS; do
+  cp $O/steps/step_000$s/candidate_skill.md skills/run04-step$s.md
+  SKILLS="$SKILLS run04-step$s"
 done
+echo "checking: $SKILLS"
+bash agent/run_validation.sh val05 10 3 $SKILLS
+for skill in $SKILLS; do for r in 1 2 3 4 5; do echo "$skill $r"; done; done > runs/real05-jobs.txt
+xargs -P ${PARALLEL:-9} -L 1 bash -c 'bash agent/run_agent.sh runs/real05/$0/r$1 gd1-real skills/$0.md 10 > runs/real05-$0-r$1.log 2>&1' \
+  < runs/real05-jobs.txt
 date -Is > runs/run-04-FINISHED
