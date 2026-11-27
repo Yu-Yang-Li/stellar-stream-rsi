@@ -67,8 +67,8 @@ if __name__ == '__main__':
         with Pool(12) as pool:
             print(pool.map(make_target, jobs))
     elif sys.argv[1] == 'strat':
-        # 8 selection targets for the SkillOpt gate (run 03), one per log-spaced stratum of
-        # dissolution time; the original 4 selection targets are mostly above 1000 Myr.
+        # 8 selection targets for the SkillOpt gate, one per log-spaced stratum of
+        # dissolution time.
         rng = np.random.RandomState(20261128)
         truth = json.loads((PRIVATE/'targets/truth.json').read_text())
         edges = np.linspace(np.log(30.), np.log(1200.), 9)

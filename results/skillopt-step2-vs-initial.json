@@ -1,5 +1,5 @@
 {
- "root": "runs/val06",
+ "root": "runs/confirmation",
  "criteria": "position within 2 deg and time within x1.25",
  "targets": [
   {

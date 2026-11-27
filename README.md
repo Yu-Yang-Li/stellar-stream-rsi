@@ -64,7 +64,6 @@ Agent 以无特权用户 pwagent 运行在独立的挂载命名空间中：/mnt 
 | skills/skillopt-step1.md 至 skillopt-step3.md | SkillOpt 各步给出的候选 Skill，其中 skillopt-step2.md 是最终接受的版本 |
 | skills/geoscan.md | 手写的等比扫描 Skill |
 | results/ | 汇总结果和 SkillOpt 日志 |
-| docs/development-log.md | 外环设置的调整过程；rsi/、skills/ 和 results/ 中的其余文件是这一过程的记录 |
 
 ## 安装
 
@@ -101,7 +100,7 @@ PenguinHarness 需使用 0.2.18，并把 @prismshadow/mmsp 锁定在 0.5.7，age
 ## 运行
 
 ~~~bash
-# 合成目标：1 个校准、8 个训练、4 个选择、12 个验证
+# 合成目标：1 个校准、8 个训练、4 个选择、12 个验证（外环验证门用的 8 个分层选择目标由 rsi/run_outer_loop.sh 生成）
 mkdir -p runs
 (cd kit && $KIT_PYTHON make_targets.py targets && $KIT_PYTHON make_targets.py val)
 
@@ -194,8 +193,6 @@ Agent 的超时默认为每次正演 54 秒乘以预算，轮数上限为预算�
 | 1 | 7/16 | 439 → 1863 | 7/16，0.740 对 7/16，0.724 | 接受 |
 | 2 | 14/16 | 1863 → 2478 | 11/16，0.860 对 0.740 | 接受 |
 | 3 | 13/16 | 2478 → 2808 | 超过长度上限，未运行 | 拒绝 |
-
-外环设置的调整过程见 [docs/development-log.md](docs/development-log.md)。
 
 **独立验证**：第 2 步接受的 Skill 与初版在 12 个验证目标上各重复 3 次，每次 10 次正演，两者交错运行（results/skillopt-step2-vs-initial.json）。
 

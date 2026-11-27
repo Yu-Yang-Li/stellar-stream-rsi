@@ -1,5 +1,5 @@
 {
- "root": "runs/val04,runs/val05",
+ "root": "runs/initial-check,runs/outer-loop-check",
  "criteria": "position within 2 deg and time within x1.25",
  "targets": [
   {
@@ -179,316 +179,6 @@
     "2/2": 6
    }
   },
-  "run03-step1-b10": {
-   "trials": 27,
-   "no_answer": 0,
-   "timed_out": 0,
-   "invalid_attempts": 0,
-   "both": [
-    11,
-    27
-   ],
-   "position": [
-    20,
-    27
-   ],
-   "time": [
-    14,
-    27
-   ],
-   "time_by_stratum": {
-    "short": [
-     4,
-     11
-    ],
-    "middle": [
-     3,
-     8
-    ],
-    "long": [
-     7,
-     8
-    ]
-   },
-   "both_by_stratum": {
-    "short": [
-     3,
-     11
-    ],
-    "middle": [
-     3,
-     8
-    ],
-    "long": [
-     5,
-     8
-    ]
-   },
-   "too_long": 9,
-   "too_short": 4,
-   "median_submitted_over_true": 1.1429,
-   "median_error_factor": 1.2489,
-   "median_error_factor_of_misses": 1.7998560115190785,
-   "median_abs_position_error_deg": 0.9,
-   "answered_only": {
-    "both": [
-     11,
-     27
-    ],
-    "position": [
-     20,
-     27
-    ],
-    "time": [
-     14,
-     27
-    ]
-   },
-   "time_direction_by_stratum": {
-    "short": {
-     "too_long": 5,
-     "too_short": 2,
-     "median_submitted_over_true": 1.2475
-    },
-    "middle": {
-     "too_long": 3,
-     "too_short": 2,
-     "median_submitted_over_true": 1.0403379450928434
-    },
-    "long": {
-     "too_long": 1,
-     "too_short": 0,
-     "median_submitted_over_true": 1.092299995422503
-    }
-   },
-   "tokens_total": 3999081,
-   "tokens_median": 136700,
-   "median_distinct_times_tried": 5.0,
-   "time_misses": 13,
-   "time_misses_never_tried_true_time": 10,
-   "time_misses_tried_but_not_chosen": 3,
-   "time_misses_where_best_tried_was_right": 0,
-   "targets_by_repeats_right_both": {
-    "0/2": 3,
-    "0/3": 2,
-    "1/2": 2,
-    "1/3": 1,
-    "2/2": 4
-   },
-   "targets_by_repeats_right_time_ok": {
-    "0/2": 2,
-    "0/3": 2,
-    "1/2": 2,
-    "2/2": 5,
-    "2/3": 1
-   }
-  },
-  "run03-step2-b10": {
-   "trials": 26,
-   "no_answer": 0,
-   "timed_out": 1,
-   "invalid_attempts": 0,
-   "both": [
-    14,
-    26
-   ],
-   "position": [
-    19,
-    26
-   ],
-   "time": [
-    15,
-    26
-   ],
-   "time_by_stratum": {
-    "short": [
-     1,
-     10
-    ],
-    "middle": [
-     8,
-     8
-    ],
-    "long": [
-     6,
-     8
-    ]
-   },
-   "both_by_stratum": {
-    "short": [
-     1,
-     10
-    ],
-    "middle": [
-     7,
-     8
-    ],
-    "long": [
-     6,
-     8
-    ]
-   },
-   "too_long": 8,
-   "too_short": 3,
-   "median_submitted_over_true": 1.0287460522402991,
-   "median_error_factor": 1.1200079181870404,
-   "median_error_factor_of_misses": 1.8859,
-   "median_abs_position_error_deg": 0.95,
-   "answered_only": {
-    "both": [
-     14,
-     26
-    ],
-    "position": [
-     19,
-     26
-    ],
-    "time": [
-     15,
-     26
-    ]
-   },
-   "time_direction_by_stratum": {
-    "short": {
-     "too_long": 6,
-     "too_short": 3,
-     "median_submitted_over_true": 1.7589952899311583
-    },
-    "middle": {
-     "too_long": 0,
-     "too_short": 0,
-     "median_submitted_over_true": 1.0106
-    },
-    "long": {
-     "too_long": 2,
-     "too_short": 0,
-     "median_submitted_over_true": 1.0287460522402991
-    }
-   },
-   "tokens_total": 4764328,
-   "tokens_median": 171368,
-   "median_distinct_times_tried": 6.0,
-   "time_misses": 11,
-   "time_misses_never_tried_true_time": 10,
-   "time_misses_tried_but_not_chosen": 1,
-   "time_misses_where_best_tried_was_right": 0,
-   "targets_by_repeats_right_both": {
-    "0/2": 1,
-    "0/3": 2,
-    "1/2": 4,
-    "2/2": 5
-   },
-   "targets_by_repeats_right_time_ok": {
-    "0/2": 1,
-    "0/3": 2,
-    "1/2": 3,
-    "2/2": 6
-   }
-  },
-  "run03-step3-b10": {
-   "trials": 27,
-   "no_answer": 0,
-   "timed_out": 0,
-   "invalid_attempts": 0,
-   "both": [
-    8,
-    27
-   ],
-   "position": [
-    19,
-    27
-   ],
-   "time": [
-    9,
-    27
-   ],
-   "time_by_stratum": {
-    "short": [
-     2,
-     11
-    ],
-    "middle": [
-     3,
-     8
-    ],
-    "long": [
-     4,
-     8
-    ]
-   },
-   "both_by_stratum": {
-    "short": [
-     2,
-     11
-    ],
-    "middle": [
-     2,
-     8
-    ],
-    "long": [
-     4,
-     8
-    ]
-   },
-   "too_long": 13,
-   "too_short": 5,
-   "median_submitted_over_true": 1.2269,
-   "median_error_factor": 1.4563,
-   "median_error_factor_of_misses": 2.108174565827033,
-   "median_abs_position_error_deg": 1.1,
-   "answered_only": {
-    "both": [
-     8,
-     27
-    ],
-    "position": [
-     19,
-     27
-    ],
-    "time": [
-     9,
-     27
-    ]
-   },
-   "time_direction_by_stratum": {
-    "short": {
-     "too_long": 6,
-     "too_short": 3,
-     "median_submitted_over_true": 3.125
-    },
-    "middle": {
-     "too_long": 3,
-     "too_short": 2,
-     "median_submitted_over_true": 1.0638
-    },
-    "long": {
-     "too_long": 4,
-     "too_short": 0,
-     "median_submitted_over_true": 1.2518463843459389
-    }
-   },
-   "tokens_total": 4134233,
-   "tokens_median": 134441,
-   "median_distinct_times_tried": 6.0,
-   "time_misses": 18,
-   "time_misses_never_tried_true_time": 15,
-   "time_misses_tried_but_not_chosen": 3,
-   "time_misses_where_best_tried_was_right": 0,
-   "targets_by_repeats_right_both": {
-    "0/2": 4,
-    "0/3": 2,
-    "1/2": 3,
-    "1/3": 1,
-    "2/2": 2
-   },
-   "targets_by_repeats_right_time_ok": {
-    "0/2": 3,
-    "0/3": 2,
-    "1/2": 4,
-    "1/3": 1,
-    "2/2": 2
-   }
-  },
   "skillopt-step2-b10": {
    "trials": 36,
    "no_answer": 0,
@@ -592,87 +282,6 @@
   }
  },
  "versus_initial": {
-  "run03-step1-b10 minus initial-b10": {
-   "targets": 12,
-   "both": {
-    "diff": -0.16666666666666666,
-    "lo": -0.4166666666666667,
-    "hi": 0.08333333333333333,
-    "up": 3,
-    "same": 3,
-    "down": 6
-   },
-   "time": {
-    "diff": -0.1388888888888889,
-    "lo": -0.40277777777777785,
-    "hi": 0.13888888888888887,
-    "up": 3,
-    "same": 3,
-    "down": 6
-   },
-   "position": {
-    "diff": 0.013888888888888876,
-    "lo": -0.2222222222222222,
-    "hi": 0.20833333333333334,
-    "up": 3,
-    "same": 7,
-    "down": 2
-   }
-  },
-  "run03-step2-b10 minus initial-b10": {
-   "targets": 12,
-   "both": {
-    "diff": -0.027777777777777773,
-    "lo": -0.19444444444444442,
-    "hi": 0.1388888888888889,
-    "up": 2,
-    "same": 7,
-    "down": 3
-   },
-   "time": {
-    "diff": -0.06944444444444443,
-    "lo": -0.2222222222222222,
-    "hi": 0.08333333333333333,
-    "up": 1,
-    "same": 8,
-    "down": 3
-   },
-   "position": {
-    "diff": -0.013888888888888886,
-    "lo": -0.16666666666666666,
-    "hi": 0.1388888888888889,
-    "up": 2,
-    "same": 8,
-    "down": 2
-   }
-  },
-  "run03-step3-b10 minus initial-b10": {
-   "targets": 12,
-   "both": {
-    "diff": -0.2916666666666667,
-    "lo": -0.5416666666666666,
-    "hi": -0.041666666666666664,
-    "up": 1,
-    "same": 5,
-    "down": 6
-   },
-   "time": {
-    "diff": -0.3333333333333333,
-    "lo": -0.5833333333333334,
-    "hi": -0.08333333333333333,
-    "up": 1,
-    "same": 4,
-    "down": 7
-   },
-   "position": {
-    "diff": -0.041666666666666664,
-    "lo": -0.27777777777777773,
-    "hi": 0.1527777777777778,
-    "up": 3,
-    "same": 6,
-    "down": 3
-   }
-  },
   "skillopt-step2-b10 minus initial-b10": {
    "targets": 12,
    "both": {
@@ -708,21 +317,6 @@
     "+2.1deg x8.33",
     "+0.1deg x1.11 OK"
    ],
-   "run03-step1-b10": [
-    "+2.1deg x0.56",
-    "+1.1deg x1.67",
-    "+0.1deg x0.56"
-   ],
-   "run03-step2-b10": [
-    "-1.4deg x0.56",
-    "+1.1deg x0.56",
-    "-1.9deg x7.53"
-   ],
-   "run03-step3-b10": [
-    "+1.1deg x0.83 OK",
-    "+0.1deg x0.56",
-    "+0.1deg x0.56"
-   ],
    "skillopt-step2-b10": [
     "-0.4deg x0.83 OK",
     "+0.1deg x0.92 OK",
@@ -733,21 +327,6 @@
    "initial-b10": [
     "none",
     "+1.1deg x1.04 OK"
-   ],
-   "run03-step1-b10": [
-    "+11.1deg x10.83",
-    "+4.1deg x2.08",
-    "+1.1deg x3.12"
-   ],
-   "run03-step2-b10": [
-    "+6.1deg x4.58",
-    "+4.1deg x2.08",
-    "+4.1deg x0.60"
-   ],
-   "run03-step3-b10": [
-    "+3.1deg x8.33",
-    "+1.1deg x3.12",
-    "-3.9deg x11.46"
    ],
    "skillopt-step2-b10": [
     "+1.1deg x1.25 OK",
@@ -761,20 +340,6 @@
     "none",
     "+4.4deg x3.94"
    ],
-   "run03-step1-b10": [
-    "-2.6deg x0.91",
-    "+2.4deg x2.27",
-    "+1.4deg x0.91 OK"
-   ],
-   "run03-step2-b10": [
-    "-2.6deg x1.89",
-    "+2.4deg x3.64"
-   ],
-   "run03-step3-b10": [
-    "+7.4deg x6.06",
-    "-2.6deg x7.58",
-    "+1.4deg x4.55"
-   ],
    "skillopt-step2-b10": [
     "-0.1deg x1.06 OK",
     "+0.4deg x0.95 OK",
@@ -785,18 +350,6 @@
    "initial-b10": [
     "-1.3deg x1.19 OK",
     "-1.8deg x2.48"
-   ],
-   "run03-step1-b10": [
-    "+0.7deg x1.25 OK",
-    "+0.7deg x1.24 OK"
-   ],
-   "run03-step2-b10": [
-    "-0.3deg x0.99 OK",
-    "+2.7deg x1.63"
-   ],
-   "run03-step3-b10": [
-    "+0.7deg x1.19 OK",
-    "-1.3deg x0.20"
    ],
    "skillopt-step2-b10": [
     "-2.3deg x1.19",
@@ -809,18 +362,6 @@
     "+2.1deg x1.24",
     "-0.9deg x1.43"
    ],
-   "run03-step1-b10": [
-    "+0.1deg x3.33",
-    "+1.1deg x2.38"
-   ],
-   "run03-step2-b10": [
-    "-2.9deg x1.14",
-    "-1.9deg x1.24 OK"
-   ],
-   "run03-step3-b10": [
-    "-0.9deg x0.19",
-    "+3.1deg x1.90"
-   ],
    "skillopt-step2-b10": [
     "-0.3deg x1.09 OK",
     "-0.4deg x1.07 OK",
@@ -831,18 +372,6 @@
    "initial-b10": [
     "-0.5deg x1.06 OK",
     "-1.2deg x1.12 OK"
-   ],
-   "run03-step1-b10": [
-    "-0.5deg x1.14 OK",
-    "-0.5deg x1.46"
-   ],
-   "run03-step2-b10": [
-    "-1.0deg x1.01 OK",
-    "-0.5deg x1.01 OK"
-   ],
-   "run03-step3-b10": [
-    "-0.5deg x1.06 OK",
-    "-0.5deg x1.06 OK"
    ],
    "skillopt-step2-b10": [
     "-0.5deg x1.05 OK",
@@ -855,18 +384,6 @@
     "-3.9deg x1.11",
     "-0.9deg x0.96 OK"
    ],
-   "run03-step1-b10": [
-    "+0.1deg x0.78",
-    "-0.9deg x0.76"
-   ],
-   "run03-step2-b10": [
-    "-0.9deg x0.91 OK",
-    "-0.4deg x1.09 OK"
-   ],
-   "run03-step3-b10": [
-    "-0.9deg x2.00",
-    "-0.9deg x2.22"
-   ],
    "skillopt-step2-b10": [
     "-0.4deg x1.07 OK",
     "-0.9deg x1.33",
@@ -877,18 +394,6 @@
    "initial-b10": [
     "+0.3deg x1.12 OK",
     "+0.5deg x0.88 OK"
-   ],
-   "run03-step1-b10": [
-    "-1.0deg x0.95 OK",
-    "-1.0deg x0.95 OK"
-   ],
-   "run03-step2-b10": [
-    "-0.1deg x0.95 OK",
-    "+0.0deg x1.01 OK"
-   ],
-   "run03-step3-b10": [
-    "+0.0deg x0.79",
-    "+4.0deg x0.87"
    ],
    "skillopt-step2-b10": [
     "+1.0deg x0.63",
@@ -901,18 +406,6 @@
     "-1.3deg x0.97 OK",
     "+0.7deg x0.61"
    ],
-   "run03-step1-b10": [
-    "-0.3deg x1.09 OK",
-    "+0.7deg x1.09 OK"
-   ],
-   "run03-step2-b10": [
-    "+0.7deg x0.92 OK",
-    "+0.7deg x1.89"
-   ],
-   "run03-step3-b10": [
-    "+0.7deg x0.97 OK",
-    "+0.7deg x0.92 OK"
-   ],
    "skillopt-step2-b10": [
     "+1.2deg x0.97 OK",
     "+0.7deg x1.33",
@@ -923,18 +416,6 @@
    "initial-b10": [
     "+0.3deg x1.18 OK",
     "+1.3deg x0.97 OK"
-   ],
-   "run03-step1-b10": [
-    "+0.3deg x1.09 OK",
-    "-0.2deg x1.14 OK"
-   ],
-   "run03-step2-b10": [
-    "+0.3deg x1.25",
-    "+0.0deg x1.09 OK"
-   ],
-   "run03-step3-b10": [
-    "+1.3deg x1.23 OK",
-    "-0.7deg x1.28"
    ],
    "skillopt-step2-b10": [
     "+2.3deg x1.06",
@@ -947,18 +428,6 @@
     "-0.4deg x1.03 OK",
     "-0.4deg x1.03 OK"
    ],
-   "run03-step1-b10": [
-    "+4.6deg x1.06",
-    "+3.6deg x1.03"
-   ],
-   "run03-step2-b10": [
-    "-0.4deg x1.03 OK",
-    "-0.4deg x0.98 OK"
-   ],
-   "run03-step3-b10": [
-    "-3.4deg x1.46",
-    "-2.4deg x1.33"
-   ],
    "skillopt-step2-b10": [
     "+7.6deg x0.25",
     "-1.4deg x1.03 OK",
@@ -969,18 +438,6 @@
    "initial-b10": [
     "-0.7deg x0.98 OK",
     "+1.3deg x1.07 OK"
-   ],
-   "run03-step1-b10": [
-    "+0.3deg x1.25 OK",
-    "-0.2deg x1.34"
-   ],
-   "run03-step2-b10": [
-    "+0.8deg x1.03 OK",
-    "+1.3deg x1.02 OK"
-   ],
-   "run03-step3-b10": [
-    "+1.3deg x0.98 OK",
-    "-1.7deg x1.34"
    ],
    "skillopt-step2-b10": [
     "-1.7deg x0.36",

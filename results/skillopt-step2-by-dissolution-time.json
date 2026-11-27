@@ -1,12 +1,12 @@
 {
  "sources": {
   "initial": [
-   "runs/val04/initial-b10",
-   "runs/val06/initial-b10"
+   "runs/initial-check/initial-b10",
+   "runs/confirmation/initial-b10"
   ],
   "skillopt-step2": [
-   "runs/val05/skillopt-step2-b10",
-   "runs/val06/skillopt-step2-b10"
+   "runs/outer-loop-check/skillopt-step2-b10",
+   "runs/confirmation/skillopt-step2-b10"
   ]
  },
  "groups": {
@@ -172,7 +172,7 @@
    "sign_test_one_sided_p": 0.274
   }
  },
- "val06_only": {
+ "confirmation_only": {
   "short_and_middle": {
    "targets": 8,
    "initial": [
