@@ -1,0 +1,86 @@
+{
+ "initial": {
+  "r1": {
+   "status": "scored",
+   "phi1_prog_deg": -3.0,
+   "t_end_myr": 950.0,
+   "heldout_total": 0.725368866551856,
+   "timed_out": false,
+   "tokens": 155322
+  },
+  "r2": {
+   "status": "scored",
+   "phi1_prog_deg": -19.0,
+   "t_end_myr": 170.0,
+   "heldout_total": 0.763028940661112,
+   "timed_out": false,
+   "tokens": 229379
+  },
+  "r3": {
+   "status": "no_answer",
+   "phi1_prog_deg": null,
+   "t_end_myr": null,
+   "heldout_total": null,
+   "timed_out": true,
+   "tokens": 389370
+  },
+  "r4": {
+   "status": "scored",
+   "phi1_prog_deg": -21.0,
+   "t_end_myr": 300.0,
+   "heldout_total": 0.7280343773551365,
+   "timed_out": false,
+   "tokens": 112899
+  },
+  "r5": {
+   "status": "scored",
+   "phi1_prog_deg": -5.0,
+   "t_end_myr": 1400.0,
+   "heldout_total": 0.8159954238218338,
+   "timed_out": false,
+   "tokens": 225826
+  }
+ },
+ "run04-step2": {
+  "r1": {
+   "status": "scored",
+   "phi1_prog_deg": -30.0,
+   "t_end_myr": 22.0,
+   "heldout_total": 0.6116757916731758,
+   "timed_out": false,
+   "tokens": 194426
+  },
+  "r2": {
+   "status": "scored",
+   "phi1_prog_deg": -31.0,
+   "t_end_myr": 20.0,
+   "heldout_total": 0.6149618223844945,
+   "timed_out": false,
+   "tokens": 375136
+  },
+  "r3": {
+   "status": "scored",
+   "phi1_prog_deg": -21.0,
+   "t_end_myr": 265.0,
+   "heldout_total": 0.7256192820818947,
+   "timed_out": false,
+   "tokens": 152807
+  },
+  "r4": {
+   "status": "scored",
+   "phi1_prog_deg": -18.0,
+   "t_end_myr": 275.0,
+   "heldout_total": 0.7288437120142324,
+   "timed_out": false,
+   "tokens": 241919
+  },
+  "r5": {
+   "status": "scored",
+   "phi1_prog_deg": -33.5,
+   "t_end_myr": 20.0,
+   "heldout_total": 0.6205511576481048,
+   "timed_out": false,
+   "tokens": 284305
+  }
+ }
+}

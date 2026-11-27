@@ -16,7 +16,9 @@ An LLM agent fits the GD-1 stellar-stream forward model of Price-Whelan & Bonaca
 
 ## 隔离
 
-Agent 以无特权用户 pwagent 运行在一个看不到 /mnt 的挂载命名空间里，工作目录中只有一个 ./evaluate 脚本，它带着一次性令牌访问 127.0.0.1:18765 上的评估服务。真值、目标数据和 API 密钥都在 private/ 下，pwagent 无权读取，运行前 agent/run_agent.sh 会检查这一点。评估次数上限由评估服务计数，超出的请求直接拒绝。
+Agent 以无特权用户 pwagent 运行在一个单独的挂载命名空间里：/mnt 是空的，/tmp 是这次试验私有的，/home/pwagent/trials 下只看得到自己的试验目录。工作目录中只有一个 ./evaluate 脚本，它带着一次性令牌访问 127.0.0.1:18765 上的评估服务。真值、目标数据和 API 密钥都在 private/ 下，pwagent 无权读取，运行前 agent/run_agent.sh 会检查这一点。评估次数上限由评估服务计数，超出的请求直接拒绝。
+
+私有 /tmp 和只看自己目录这两条，是 2026-11-27 第 4 轮之后才加上的。之前的试验共用 /tmp，也能看到其他试验的目录。事后检查第 1 到第 4 轮约 530 次试验，有 11 对同时运行的试验用了同名的临时文件，涉及约 20 次试验，分散在各个 Skill 版本之间。第 4 轮的 SkillOpt 和合成验证里没有这种情况。
 
 ## 目录
 
@@ -28,12 +30,15 @@ Agent 以无特权用户 pwagent 运行在一个看不到 /mnt 的挂载命名�
 | kit/baselines.py | 同预算下的单纯形法和随机搜索 |
 | kit/summarize_val.py | 汇总验证结果，按目标做 bootstrap 区间 |
 | kit/diag_train.py, kit/diag_train_pos.py | 只用训练目标做的时间扫描和位置扫描 |
+| kit/scan_real.py | 真实 GD-1 上的网格扫描，瓦解时间从 0 到 1000 Myr |
+| kit/identifiability.py | 检查 Agent 看得到的得分能不能把参数定在判对容差之内 |
 | agent/run_agent.sh | 一次 Agent 试验：建隔离环境、跑 PenguinHarness、判分，启动失败自动重试 |
 | agent/run_validation.sh | 多个 Skill 在 12 个验证目标上交错重复运行 |
 | agent/install.sh | 安装 PenguinHarness 0.2.18（mmsp 锁定 0.5.7）和 pwagent 用户 |
 | agent/instruction.md | 交给 Agent 的任务说明 |
-| rsi/run_skillopt.py, rsi/configs/ | SkillOpt 接口和两轮的配置 |
-| skills/ | initial（初版）、candidate-run01 和 candidate-run02（SkillOpt 产出）、geoscan（手写的等比扫描版） |
+| rsi/run_skillopt.py, rsi/configs/ | SkillOpt 接口和四轮的配置 |
+| rsi/run-03.sh, rsi/run-04.sh | 第 3、4 轮从头到尾的运行脚本 |
+| skills/ | initial（初版）；candidate-run01、candidate-run02、run03-step1..3、run04-step1..3（SkillOpt 产出）；geoscan（手写的等比扫描版） |
 | results/ | 汇总结果和 SkillOpt 日志 |
 
 ## 安装
@@ -91,6 +96,13 @@ bash agent/run_validation.sh val03 20 3 geoscan initial
 # 一轮 SkillOpt（run-01 要加 ROLLOUT_REPEATS=1）
 PYTHONPATH=external/SkillOpt envs/skillopt/bin/python rsi/run_skillopt.py --config rsi/configs/run-02.yaml
 
+# 第 3、4 轮：分层选择目标、连续 3 步；第 4 轮另有诊断反馈、每步 1 条修改、长度上限
+bash rsi/run-03.sh
+bash rsi/run-04.sh
+
+# 真实 GD-1 网格（瓦解时间从 0 起）和识别性检查，只用 CPU
+(cd kit && $KIT_PYTHON -W ignore scan_real.py && $KIT_PYTHON -W ignore identifiability.py)
+
 # 汇总
 $KIT_PYTHON -W ignore kit/summarize_val.py runs/val03 val runs/summary.json baselines-b20
 ~~~
@@ -131,20 +143,45 @@ Agent 的超时默认是每次正演 54 秒乘以预算，轮数上限是预算�
 
 这些是 10 次正演预算下的结果。五次 Agent 运行有四次交了答案，给出三个不同的位置，瓦解时间都在 20 到 30 Myr，贴近允许范围的下限。这些答案在留出箱上的密度残差是 1.36σ 到 1.55σ，这个光滑模型拟合不了观测到的密度起伏。
 
-**RSI 外环**（results/skillopt-run-0*.log）
+**真实 GD-1 的网格**（results/scan-real-t0.json，kit/scan_real.py）：12 个位置 × 12 个瓦解时间，瓦解时间从 0 到 1000 Myr，每点两组各 3 个随机种子，两组之间的差异中位数是 0.006。最好的区域是一片谷地，位置在 −50° 到 −30°，瓦解时间在 0 到 20 Myr，留出得分 0.60 到 0.62，最低 0.598（−50°，0 Myr）。20 Myr 以下的瓦解时间彼此分不开。作者的模型 1 按论文写的"现在正在瓦解"（−13.5°，0 Myr）是 0.643，按 notebook 里的 50 Myr 是 0.659；模型 2 按论文的 500 Myr 是 0.811，按 notebook 的 550 Myr 是 0.809。
 
-| 轮次 | 训练试验 | Skill 长度 | 验证门（soft 分，候选对初版） | 结论 |
-|---|---|---|---|---|
-| run-01 | 8 个目标 × 1 次，答对 4 | 439 → 2382 字符 | 0.918 对 0.926 | 不会被收下 |
-| run-02 | 8 个目标 × 2 次，答对 7 | 439 → 约 6100 字符 | 0.765 对 0.785 | 拒绝 |
+**判对标准能不能做到**（results/identifiability.json，kit/identifiability.py）：在全部 28 个合成目标上，固定一个参数在真值、沿另一个参数扫描，Agent 看得到的得分最低点都落在判对容差之内（28/28）。但有 11 个目标，容差边界（0.8 倍或 1.25 倍）的得分和真值处相差不到随机种子噪声的 2 倍，瓦解时间在 54 Myr 以内的 5 个目标全在其中。所以短时间这一档的对错有一部分取决于运气。
+
+**RSI 外环**（results/skillopt-run-0*.log，results/skillopt-run-0[34]-steps.json）
+
+| 轮次 | 设置 | 验证门（soft 分，候选对当前） | 结论 |
+|---|---|---|---|
+| run-01 | 8 个训练目标 × 1 次，4 个选择目标 × 1 次，每步最多 3 条修改 | 0.918 对 0.926 | 不会被收下 |
+| run-02 | 训练和选择目标各 × 2 次 | 0.765 对 0.785 | 拒绝 |
+| run-03 | 连续 3 步，选择目标换成按瓦解时间分层的 8 个 × 2 次 | 三步分别 0.767、0.650、0.675 对 0.804 | 全部拒绝，三步都从初版出发 |
+| run-04 | 同 run-03，加诊断反馈、每步 1 条修改、Skill 不超过 2500 字符 | 第 1 步 0.740 对 0.724，第 2 步 0.860 对 0.740，第 3 步超长 | 第 1、2 步连续收下 |
 
 run-01 的 SkillOpt 进程在评估候选 Skill 时，因为 PenguinHarness 启动阶段的 HTTP 503 退出了（results/skillopt-run-01.err.log）。之后 agent/helper.mjs 加了对 503 的重试。表中候选的 0.918 是在 SkillOpt 之外用同样的 4 个选择目标补跑得到的。两轮都从初版 Skill 出发，各改写一次。闭环的每一步都跑通了，但两轮的候选都没有通过验证门，所以多轮连续自我改进还没有演示。
+
+run-03 的原选择目标里有 3 个瓦解时间在 1000 Myr 以上，测不到 Agent 失分最多的短时间档，所以从这一轮起换成分层的 8 个目标。三步的候选都把初版扩成五六千字符的通用搜索流程，在 10 次预算下反而更差。
+
+run-04 给优化器的反馈里加了每次试验的搜索诊断：试了几个不同的瓦解时间，最接近真值的尝试差几倍，得分最好的那次离真值多远，属于哪类失败。诊断只用相对真值的比例。这一轮第一次连续收下了两步。由于同一个初版 Skill 在同样的 16 个验证门试验上，两次测量分别是 0.804 和 0.724，验证门本身的噪声和要分辨的差距一样大，所以收下之后另做了独立验证。
+
+**run-04 收下的 Skill 和初版的独立对比**（12 个验证目标 × 3 次，10 次正演，同时交错运行；results/summary-val06.json）
+
+| Skill | 两项都对 | 瓦解时间短 / 中 / 长三档 | 每次 token 中位数 |
+|---|---|---|---|
+| initial | 22/36（61%） | 3/12、7/12、12/12 | 14.8 万 |
+| run04-step2 | 29/36（81%） | 10/12、11/12、8/12 | 21.2 万 |
+
+按目标配对：6 个目标变好、2 个变差、4 个持平，差值 +0.19，95% 区间 [−0.11, +0.50]，符号检验单侧 p = 0.15。更早一次单独测量（results/summary-run04.json）是 15/26 对 24/36，方向相同。提升集中在短、中时间档，长时间档下降：新 Skill 要求先从中心出发逐轴扫描，真实位置离中心很远时，在中心扫瓦解时间几乎得不到信息。
+
+在真实 GD-1 上（results/gd1-real-b10.json，各 5 次），initial 交了 4 次答案，留出得分中位数 0.746，没有一次进到上面网格的最优谷地；run04-step2 交了 5 次，中位数 0.621，有 3 次在网格最好值 0.596 的 0.025 以内。
+
+结论：外环的每一步都跑通了，run-04 第一次连续收下两步，收下的 Skill 在两次独立测量和真实 GD-1 上都比初版好，方向一致。但按目标的 95% 区间仍然跨 0，12 个验证目标不足以把这个提升定为显著。
 
 ## 已知限制
 
 - 合成目标和打分用的是同一个正演模型，所以内环成绩衡量的是参数反推能力，不涉及模型本身对不对。
 - PenguinHarness 必须用 0.2.18，并把 @prismshadow/mmsp 锁在 0.5.7。直接安装会拿到 0.5.12，在 SCNet 上工具调用的参数是空的。
 - 每次 Agent 试验都启动一个 PenguinHarness 服务。并发较高、机器负载重时，启动阶段会出现 503，脚本最多重试 6 次，失败的尝试保存在 <run_dir>.invalid-N。
+- SkillOpt 只在开头测一次当前 Skill，之后各步都拿这一个数当门槛。16 次试验的门控分噪声约 0.05，门槛碰巧偏高或偏低都会左右收拒。
+- 短时间目标在判对容差的边界附近，得分几乎分不开，这一档的命中率噪声较大。
 - 运行时间和 token 用量随模型、端点和负载变化很大，上面的数字只反映这一套环境。
 
 ## 许可

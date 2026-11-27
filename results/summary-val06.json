@@ -1,0 +1,456 @@
+{
+ "root": "runs/val06",
+ "criteria": "position within 2 deg and time within x1.25",
+ "targets": [
+  {
+   "target": "val-00",
+   "phi1_prog_deg": -47.1,
+   "t_end_myr": 36.0,
+   "stratum": "short"
+  },
+  {
+   "target": "val-01",
+   "phi1_prog_deg": -21.1,
+   "t_end_myr": 48.0,
+   "stratum": "short"
+  },
+  {
+   "target": "val-02",
+   "phi1_prog_deg": -37.4,
+   "t_end_myr": 66.0,
+   "stratum": "short"
+  },
+  {
+   "target": "val-03",
+   "phi1_prog_deg": -10.7,
+   "t_end_myr": 101.0,
+   "stratum": "short"
+  },
+  {
+   "target": "val-04",
+   "phi1_prog_deg": -33.1,
+   "t_end_myr": 105.0,
+   "stratum": "middle"
+  },
+  {
+   "target": "val-05",
+   "phi1_prog_deg": -29.5,
+   "t_end_myr": 188.0,
+   "stratum": "middle"
+  },
+  {
+   "target": "val-06",
+   "phi1_prog_deg": -14.1,
+   "t_end_myr": 225.0,
+   "stratum": "middle"
+  },
+  {
+   "target": "val-07",
+   "phi1_prog_deg": -14.0,
+   "t_end_myr": 317.0,
+   "stratum": "middle"
+  },
+  {
+   "target": "val-08",
+   "phi1_prog_deg": -45.7,
+   "t_end_myr": 412.0,
+   "stratum": "long"
+  },
+  {
+   "target": "val-09",
+   "phi1_prog_deg": -33.3,
+   "t_end_myr": 595.0,
+   "stratum": "long"
+  },
+  {
+   "target": "val-10",
+   "phi1_prog_deg": -49.6,
+   "t_end_myr": 824.0,
+   "stratum": "long"
+  },
+  {
+   "target": "val-11",
+   "phi1_prog_deg": -46.3,
+   "t_end_myr": 1121.0,
+   "stratum": "long"
+  }
+ ],
+ "arms": {
+  "initial-b10": {
+   "trials": 36,
+   "no_answer": 1,
+   "timed_out": 1,
+   "invalid_attempts": 0,
+   "both": [
+    22,
+    36
+   ],
+   "position": [
+    26,
+    36
+   ],
+   "time": [
+    24,
+    36
+   ],
+   "time_by_stratum": {
+    "short": [
+     4,
+     12
+    ],
+    "middle": [
+     8,
+     12
+    ],
+    "long": [
+     12,
+     12
+    ]
+   },
+   "both_by_stratum": {
+    "short": [
+     3,
+     12
+    ],
+    "middle": [
+     7,
+     12
+    ],
+    "long": [
+     12,
+     12
+    ]
+   },
+   "too_long": 10,
+   "too_short": 1,
+   "median_submitted_over_true": 1.0924,
+   "median_error_factor": 1.1111,
+   "median_error_factor_of_misses": 2.25022502250225,
+   "median_abs_position_error_deg": 1.1,
+   "answered_only": {
+    "both": [
+     22,
+     35
+    ],
+    "position": [
+     26,
+     35
+    ],
+    "time": [
+     24,
+     35
+    ]
+   },
+   "time_direction_by_stratum": {
+    "short": {
+     "too_long": 7,
+     "too_short": 0,
+     "median_submitted_over_true": 1.4583
+    },
+    "middle": {
+     "too_long": 3,
+     "too_short": 1,
+     "median_submitted_over_true": 1.0770178828598902
+    },
+    "long": {
+     "too_long": 0,
+     "too_short": 0,
+     "median_submitted_over_true": 1.055780090738597
+    }
+   },
+   "tokens_total": 5825138,
+   "tokens_median": 148184,
+   "median_distinct_times_tried": 6.0,
+   "time_misses": 12,
+   "time_misses_never_tried_true_time": 10,
+   "time_misses_tried_but_not_chosen": 2,
+   "time_misses_where_best_tried_was_right": 1,
+   "targets_by_repeats_right_both": {
+    "0/3": 3,
+    "1/3": 1,
+    "2/3": 3,
+    "3/3": 5
+   },
+   "targets_by_repeats_right_time_ok": {
+    "0/3": 2,
+    "1/3": 2,
+    "2/3": 2,
+    "3/3": 6
+   }
+  },
+  "run04-step2-b10": {
+   "trials": 36,
+   "no_answer": 0,
+   "timed_out": 0,
+   "invalid_attempts": 0,
+   "both": [
+    29,
+    36
+   ],
+   "position": [
+    31,
+    36
+   ],
+   "time": [
+    30,
+    36
+   ],
+   "time_by_stratum": {
+    "short": [
+     10,
+     12
+    ],
+    "middle": [
+     12,
+     12
+    ],
+    "long": [
+     8,
+     12
+    ]
+   },
+   "both_by_stratum": {
+    "short": [
+     10,
+     12
+    ],
+    "middle": [
+     11,
+     12
+    ],
+    "long": [
+     8,
+     12
+    ]
+   },
+   "too_long": 2,
+   "too_short": 4,
+   "median_submitted_over_true": 1.0369377030468128,
+   "median_error_factor": 1.0709833099481554,
+   "median_error_factor_of_misses": 2.3584258064743513,
+   "median_abs_position_error_deg": 0.5,
+   "answered_only": {
+    "both": [
+     29,
+     36
+    ],
+    "position": [
+     31,
+     36
+    ],
+    "time": [
+     30,
+     36
+    ]
+   },
+   "time_direction_by_stratum": {
+    "short": {
+     "too_long": 2,
+     "too_short": 0,
+     "median_submitted_over_true": 1.0606
+    },
+    "middle": {
+     "too_long": 0,
+     "too_short": 0,
+     "median_submitted_over_true": 1.0052860289489753
+    },
+    "long": {
+     "too_long": 0,
+     "too_short": 4,
+     "median_submitted_over_true": 0.9894723644448085
+    }
+   },
+   "tokens_total": 7662706,
+   "tokens_median": 211904,
+   "median_distinct_times_tried": 6.0,
+   "time_misses": 6,
+   "time_misses_never_tried_true_time": 3,
+   "time_misses_tried_but_not_chosen": 3,
+   "time_misses_where_best_tried_was_right": 0,
+   "targets_by_repeats_right_both": {
+    "1/3": 3,
+    "2/3": 1,
+    "3/3": 8
+   },
+   "targets_by_repeats_right_time_ok": {
+    "1/3": 3,
+    "3/3": 9
+   }
+  }
+ },
+ "versus_initial": {
+  "run04-step2-b10 minus initial-b10": {
+   "targets": 12,
+   "both": {
+    "diff": 0.19444444444444442,
+    "lo": -0.11111111111111112,
+    "hi": 0.49999999999999994,
+    "up": 6,
+    "same": 4,
+    "down": 2
+   },
+   "time": {
+    "diff": 0.16666666666666666,
+    "lo": -0.11111111111111112,
+    "hi": 0.4444444444444444,
+    "up": 6,
+    "same": 4,
+    "down": 2
+   },
+   "position": {
+    "diff": 0.13888888888888887,
+    "lo": -0.13888888888888887,
+    "hi": 0.3888888888888889,
+    "up": 6,
+    "same": 4,
+    "down": 2
+   }
+  }
+ },
+ "per_target": {
+  "val-00": {
+   "initial-b10": [
+    "+0.1deg x1.03 OK",
+    "+0.1deg x1.11 OK",
+    "+4.1deg x2.78"
+   ],
+   "run04-step2-b10": [
+    "+0.1deg x0.89 OK",
+    "+0.1deg x1.00 OK",
+    "+0.1deg x1.06 OK"
+   ]
+  },
+  "val-01": {
+   "initial-b10": [
+    "+1.1deg x1.46",
+    "+3.1deg x5.21",
+    "+1.1deg x1.04 OK"
+   ],
+   "run04-step2-b10": [
+    "+1.1deg x1.19 OK",
+    "-0.4deg x1.19 OK",
+    "+1.1deg x1.25 OK"
+   ]
+  },
+  "val-02": {
+   "initial-b10": [
+    "+11.4deg x3.94",
+    "none",
+    "-2.6deg x0.91"
+   ],
+   "run04-step2-b10": [
+    "-0.6deg x1.06 OK",
+    "-0.1deg x1.00 OK",
+    "-0.6deg x1.06 OK"
+   ]
+  },
+  "val-03": {
+   "initial-b10": [
+    "-1.3deg x2.97",
+    "+5.7deg x5.94",
+    "+4.2deg x1.29"
+   ],
+   "run04-step2-b10": [
+    "+0.4deg x1.29",
+    "-0.8deg x1.49",
+    "-0.3deg x1.05 OK"
+   ]
+  },
+  "val-04": {
+   "initial-b10": [
+    "+3.1deg x1.43",
+    "-0.9deg x1.90",
+    "+0.1deg x1.76"
+   ],
+   "run04-step2-b10": [
+    "-0.4deg x1.19 OK",
+    "+0.1deg x1.05 OK",
+    "-1.5deg x1.16 OK"
+   ]
+  },
+  "val-05": {
+   "initial-b10": [
+    "-0.5deg x1.06 OK",
+    "-0.5deg x1.09 OK",
+    "-0.5deg x1.06 OK"
+   ],
+   "run04-step2-b10": [
+    "-0.5deg x1.01 OK",
+    "-0.5deg x1.03 OK",
+    "-0.5deg x0.93 OK"
+   ]
+  },
+  "val-06": {
+   "initial-b10": [
+    "-0.1deg x1.00 OK",
+    "+1.1deg x0.98 OK",
+    "-5.9deg x0.44"
+   ],
+   "run04-step2-b10": [
+    "-1.9deg x0.93 OK",
+    "+0.0deg x0.96 OK",
+    "-0.9deg x1.00 OK"
+   ]
+  },
+  "val-07": {
+   "initial-b10": [
+    "+0.0deg x1.21 OK",
+    "-3.0deg x1.10",
+    "+2.0deg x0.95 OK"
+   ],
+   "run04-step2-b10": [
+    "-4.0deg x0.95",
+    "+2.0deg x1.05 OK",
+    "-1.0deg x0.90 OK"
+   ]
+  },
+  "val-08": {
+   "initial-b10": [
+    "+1.7deg x0.97 OK",
+    "+0.7deg x1.04 OK",
+    "+0.7deg x1.07 OK"
+   ],
+   "run04-step2-b10": [
+    "-0.3deg x1.17 OK",
+    "+0.2deg x0.97 OK",
+    "-0.3deg x0.92 OK"
+   ]
+  },
+  "val-09": {
+   "initial-b10": [
+    "-1.7deg x0.88 OK",
+    "+0.3deg x1.09 OK",
+    "+0.3deg x1.18 OK"
+   ],
+   "run04-step2-b10": [
+    "-0.7deg x1.04 OK",
+    "+0.3deg x1.04 OK",
+    "+0.3deg x1.01 OK"
+   ]
+  },
+  "val-10": {
+   "initial-b10": [
+    "+1.6deg x1.15 OK",
+    "-0.4deg x0.97 OK",
+    "-0.4deg x0.98 OK"
+   ],
+   "run04-step2-b10": [
+    "+3.6deg x0.27",
+    "-0.4deg x1.21 OK",
+    "-5.4deg x0.79"
+   ]
+  },
+  "val-11": {
+   "initial-b10": [
+    "-0.7deg x1.03 OK",
+    "+1.3deg x1.25 OK",
+    "+1.3deg x1.16 OK"
+   ],
+   "run04-step2-b10": [
+    "+15.8deg x0.22",
+    "+0.3deg x1.07 OK",
+    "+15.3deg x0.18"
+   ]
+  }
+ }
+}

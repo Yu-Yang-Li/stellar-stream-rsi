@@ -1,0 +1,201 @@
+  [model config] backend=openai_compatible  optimizer=DeepSeek-V4.1-Flash-1017 (openai_compatible)  target=DeepSeek-V4.1-Flash-1017 (openai_compatible)  reasoning=medium
+  [initial skill] ./skills/initial.md (439 chars)
+
+  [config] epochs=3 steps/epoch=1 (auto) accum=1 batch_size=16
+  [config] train_size=16
+  [config] batches/epoch=1 total_steps=3 games/epoch=16
+  [config] lr_scheduler=cosine edit_budget=1 min_edit_budget=1
+  [config] skill_update_mode=patch lr_control_mode=fixed rewrite_reasoning_effort=off rewrite_max_completion_tokens=4096
+  [config] longitudinal_pair_policy=mixed
+  [config] base_seeds=[43]
+  [gate] metric=soft
+  [slow update] acceptance=force-accept (unconditional)
+
+============================================================
+  BASELINE — evaluate initial skill on Selection set (valid_seen)
+============================================================
+  Selection items: 16
+  PenguinHarness strat-00-r1: hard=0 soft=0.32 evals=10 status=scored
+  PenguinHarness strat-01-r1: hard=0 soft=0.365 evals=10 status=scored
+  PenguinHarness strat-02-r1: hard=1 soft=0.9495 evals=10 status=scored
+  PenguinHarness strat-04-r1: hard=1 soft=0.9725 evals=10 status=scored
+  PenguinHarness strat-06-r1: hard=1 soft=0.994 evals=10 status=scored
+  PenguinHarness strat-07-r1: hard=0 soft=0.7317 evals=10 status=scored
+  PenguinHarness strat-00-r2: hard=0 soft=0.8615 evals=10 status=scored
+  PenguinHarness strat-02-r2: hard=1 soft=0.9059 evals=10 status=scored
+  PenguinHarness strat-01-r2: hard=0 soft=0.335 evals=10 status=scored
+  PenguinHarness strat-03-r2: hard=0 soft=0.8335 evals=10 status=scored
+  PenguinHarness strat-05-r1: hard=1 soft=0.8849 evals=10 status=scored
+  PenguinHarness strat-06-r2: hard=1 soft=0.9893 evals=10 status=scored
+  PenguinHarness strat-03-r1: hard=0 soft=0.0 evals=10 status=no_answer
+  PenguinHarness strat-04-r2: hard=0 soft=0.7991 evals=10 status=scored
+  PenguinHarness strat-05-r2: hard=0 soft=0.6863 evals=10 status=scored
+  PenguinHarness strat-07-r2: hard=1 soft=0.9565 evals=10 status=scored
+  [baseline result] selection hard=0.4375 soft=0.7240 gate[soft]=0.7240
+
+  [EPOCH 1/3] shuffled_seeds=[43]
+
+  [STEP 1/3] epoch=1 step_in_epoch=0 ==============================
+    [1/6 ROLLOUT] train items=16 (from pool, batch_seed=43)
+  PenguinHarness train-03-r1: hard=0 soft=0.1251 evals=10 status=scored
+  PenguinHarness train-05-r1: hard=1 soft=0.9625 evals=10 status=scored
+  PenguinHarness train-02-r1: hard=1 soft=0.9505 evals=10 status=scored
+  PenguinHarness train-00-r1: hard=0 soft=0.7262 evals=10 status=scored
+  PenguinHarness train-07-r1: hard=1 soft=0.9072 evals=10 status=scored
+  PenguinHarness train-06-r1: hard=1 soft=0.9318 evals=10 status=scored
+  PenguinHarness train-04-r1: hard=0 soft=0.7162 evals=10 status=scored
+  PenguinHarness train-00-r2: hard=0 soft=0.8114 evals=10 status=scored
+  PenguinHarness train-03-r2: hard=0 soft=0.48 evals=10 status=scored
+  PenguinHarness train-01-r2: hard=0 soft=0.315 evals=10 status=scored
+  PenguinHarness train-04-r2: hard=0 soft=0.7376 evals=10 status=scored
+  PenguinHarness train-02-r2: hard=1 soft=0.9081 evals=10 status=scored
+  PenguinHarness train-01-r1: hard=0 soft=0.747 evals=10 status=scored
+  PenguinHarness train-05-r2: hard=1 soft=0.9459 evals=10 status=scored
+  PenguinHarness train-07-r2: hard=0 soft=0.7858 evals=10 status=scored
+  PenguinHarness train-06-r2: hard=1 soft=0.957 evals=10 status=scored
+    [1/6 done] hard=0.4375 soft=0.7505
+    [2/6 REFLECT minibatch] failure=9→3 groups  success=7→2 groups  (M=4, L=3, workers=1)
+      [analyst] 1/5 minibatch_fail_000 (4 trajs) → 3 edits
+      [analyst] 2/5 minibatch_fail_001 (4 trajs) → 2 edits
+      [analyst] 3/5 minibatch_fail_002 (1 trajs) → 2 edits
+      [analyst] 4/5 minibatch_succ_000 (4 trajs) → 3 edits
+      [analyst] 5/5 minibatch_succ_001 (3 trajs) → 0 edits
+    [2/6 done] failure_patches=3 success_patches=1
+    [3/6 AGGREGATE] failure=3 success=1 (parallel, workers=1)
+    [aggregate failure] level=1  3 patches → 1 batches (parallel, batch_size=8)
+      [aggregate failure] level=1 batch [0:3] → 1 patch (3 edits)
+    [aggregate final] 3+3 → 3 edits
+    [3/6 done] merged 3 edits
+    [4/6 SELECT] 3 -> 1 edits (budget=1, lr_control=fixed)
+    [5/6 UPDATE] skill_len 439 -> 1863
+    [6/6 EVALUATE] selection items=16
+  PenguinHarness strat-07-r1: hard=1 soft=0.878 evals=10 status=scored
+  PenguinHarness strat-02-r1: hard=1 soft=0.9559 evals=10 status=scored
+  PenguinHarness strat-00-r1: hard=0 soft=0.105 evals=10 status=scored
+  PenguinHarness strat-01-r1: hard=1 soft=0.9489 evals=10 status=scored
+  PenguinHarness strat-04-r1: hard=1 soft=0.9534 evals=10 status=scored
+  PenguinHarness strat-03-r1: hard=0 soft=0.0 evals=10 status=scored
+  PenguinHarness strat-06-r1: hard=0 soft=0.7353 evals=10 status=scored
+  PenguinHarness strat-00-r2: hard=1 soft=0.892 evals=10 status=scored
+  PenguinHarness strat-01-r2: hard=0 soft=0.5513 evals=10 status=scored
+  PenguinHarness strat-04-r2: hard=0 soft=0.8691 evals=10 status=scored
+  PenguinHarness strat-05-r1: hard=0 soft=0.5781 evals=10 status=scored
+  PenguinHarness strat-03-r2: hard=0 soft=0.7655 evals=10 status=scored
+  PenguinHarness strat-02-r2: hard=0 soft=0.8071 evals=10 status=scored
+  PenguinHarness strat-05-r2: hard=0 soft=0.8757 evals=10 status=scored
+  PenguinHarness strat-06-r2: hard=1 soft=0.9532 evals=10 status=scored
+  PenguinHarness strat-07-r2: hard=1 soft=0.966 evals=10 status=scored
+    [6/6 EVALUATE] ACCEPT (new best) soft=0.7397 > prev best 0.7240
+
+  [STEP 1 done] epoch=1 action=accept_new_best current=0.7397 best=0.7397 dt=1597.3s
+    timing: rollout=846.1s reflect=110.4s aggregate=30.8s select=6.0s evaluate=603.9s
+
+  [EPOCH 2/3] shuffled_seeds=[43]
+
+  [STEP 2/3] epoch=2 step_in_epoch=0 ==============================
+    [1/6 ROLLOUT] train items=16 (from pool, batch_seed=43)
+  PenguinHarness train-01-r1: hard=1 soft=0.9594 evals=10 status=scored
+  PenguinHarness train-05-r1: hard=1 soft=0.9661 evals=10 status=scored
+  PenguinHarness train-03-r1: hard=1 soft=0.9757 evals=10 status=scored
+  PenguinHarness train-04-r1: hard=0 soft=0.7371 evals=10 status=scored
+  PenguinHarness train-02-r1: hard=1 soft=0.9505 evals=10 status=scored
+  PenguinHarness train-07-r1: hard=1 soft=0.9789 evals=10 status=scored
+  PenguinHarness train-00-r1: hard=1 soft=0.9262 evals=10 status=scored
+  PenguinHarness train-06-r1: hard=1 soft=0.9415 evals=10 status=scored
+  PenguinHarness train-03-r2: hard=1 soft=0.9758 evals=10 status=scored
+  PenguinHarness train-01-r2: hard=1 soft=0.8925 evals=10 status=scored
+  PenguinHarness train-02-r2: hard=1 soft=0.9505 evals=10 status=scored
+  PenguinHarness train-05-r2: hard=1 soft=0.9459 evals=10 status=scored
+  PenguinHarness train-04-r2: hard=0 soft=0.7262 evals=10 status=scored
+  PenguinHarness train-07-r2: hard=1 soft=0.8958 evals=10 status=scored
+  PenguinHarness train-06-r2: hard=1 soft=0.9415 evals=10 status=scored
+  PenguinHarness train-00-r2: hard=1 soft=0.9512 evals=10 status=scored
+    [1/6 done] hard=0.8750 soft=0.9197
+    [2/6 REFLECT minibatch] failure=2→1 groups  success=14→4 groups  (M=4, L=3, workers=1)
+      [analyst] 1/5 minibatch_fail_000 (2 trajs) → 2 edits
+      [analyst] 2/5 minibatch_succ_000 (4 trajs) → 2 edits
+      [analyst] 3/5 minibatch_succ_001 (4 trajs) → 3 edits
+      [analyst] 4/5 minibatch_succ_002 (4 trajs) → 3 edits
+      [analyst] 5/5 minibatch_succ_003 (2 trajs) → 3 edits
+    [2/6 done] failure_patches=1 success_patches=4
+    [3/6 AGGREGATE] failure=1 success=4 (parallel, workers=1)
+    [aggregate success] level=1  4 patches → 1 batches (parallel, batch_size=8)
+      [aggregate success] level=1 batch [0:4] → 1 patch (4 edits)
+    [aggregate final] 2+4 → 6 edits
+    [3/6 done] merged 6 edits
+    [4/6 SELECT] 6 -> 1 edits (budget=1, lr_control=fixed)
+    [5/6 UPDATE] skill_len 1863 -> 2478
+    [6/6 EVALUATE] selection items=16
+  PenguinHarness strat-05-r1: hard=1 soft=0.9723 evals=10 status=scored
+  PenguinHarness strat-03-r1: hard=1 soft=0.9709 evals=10 status=scored
+  PenguinHarness strat-07-r1: hard=1 soft=0.966 evals=10 status=scored
+  PenguinHarness strat-04-r1: hard=0 soft=0.8535 evals=10 status=scored
+  PenguinHarness strat-00-r1: hard=1 soft=0.955 evals=10 status=scored
+  PenguinHarness strat-06-r1: hard=1 soft=0.9711 evals=10 status=scored
+  PenguinHarness strat-02-r1: hard=1 soft=0.9533 evals=10 status=scored
+  PenguinHarness strat-01-r1: hard=0 soft=0.085 evals=10 status=scored
+  PenguinHarness strat-00-r2: hard=1 soft=0.9751 evals=10 status=scored
+  PenguinHarness strat-01-r2: hard=1 soft=0.9455 evals=10 status=scored
+  PenguinHarness strat-03-r2: hard=0 soft=0.8178 evals=10 status=scored
+  PenguinHarness strat-02-r2: hard=1 soft=0.8858 evals=10 status=scored
+  PenguinHarness strat-05-r2: hard=1 soft=0.9038 evals=10 status=scored
+  PenguinHarness strat-06-r2: hard=0 soft=0.7639 evals=10 status=scored
+  PenguinHarness strat-04-r2: hard=1 soft=0.911 evals=10 status=scored
+  PenguinHarness strat-07-r2: hard=0 soft=0.8278 evals=10 status=scored
+    [6/6 EVALUATE] ACCEPT (new best) soft=0.8599 > prev best 0.7397
+
+  [STEP 2 done] epoch=2 action=accept_new_best current=0.8599 best=0.8599 dt=1279.9s
+    timing: rollout=524.3s reflect=103.6s aggregate=31.5s select=5.3s evaluate=615.2s
+
+  [EPOCH 3/3] shuffled_seeds=[43]
+
+  [STEP 3/3] epoch=3 step_in_epoch=0 ==============================
+    [1/6 ROLLOUT] train items=16 (from pool, batch_seed=43)
+  PenguinHarness train-06-r1: hard=1 soft=0.8779 evals=10 status=scored
+  PenguinHarness train-05-r1: hard=1 soft=0.9528 evals=10 status=scored
+  PenguinHarness train-03-r1: hard=1 soft=0.9499 evals=10 status=scored
+  PenguinHarness train-07-r1: hard=0 soft=0.7304 evals=10 status=scored
+  PenguinHarness train-02-r1: hard=1 soft=0.9643 evals=10 status=scored
+  PenguinHarness train-04-r1: hard=1 soft=0.9412 evals=10 status=scored
+  PenguinHarness train-00-r1: hard=1 soft=0.9423 evals=10 status=scored
+  PenguinHarness train-01-r1: hard=1 soft=0.9322 evals=10 status=scored
+  PenguinHarness train-00-r2: hard=1 soft=0.98 evals=10 status=scored
+  PenguinHarness train-02-r2: hard=1 soft=0.9461 evals=10 status=scored
+  PenguinHarness train-04-r2: hard=1 soft=0.8875 evals=10 status=scored
+  PenguinHarness train-01-r2: hard=1 soft=0.9784 evals=10 status=scored
+  PenguinHarness train-05-r2: hard=1 soft=0.9159 evals=10 status=scored
+  PenguinHarness train-06-r2: hard=0 soft=0.8767 evals=10 status=scored
+  PenguinHarness train-07-r2: hard=1 soft=0.99 evals=10 status=scored
+  PenguinHarness train-03-r2: hard=0 soft=0.67 evals=10 status=scored
+    [1/6 done] hard=0.8125 soft=0.9085
+    [2/6 REFLECT minibatch] failure=3→1 groups  success=13→4 groups  (M=4, L=3, workers=1)
+      [analyst] 1/5 minibatch_fail_000 (3 trajs) → 0 edits
+      [analyst] 2/5 minibatch_succ_000 (4 trajs) → 3 edits
+      [analyst] 3/5 minibatch_succ_001 (4 trajs) → 3 edits
+      [analyst] 4/5 minibatch_succ_002 (4 trajs) → 2 edits
+      [analyst] 5/5 minibatch_succ_003 (1 trajs) → 3 edits
+    [2/6 done] failure_patches=0 success_patches=4
+    [3/6 AGGREGATE] failure=0 success=4 (parallel, workers=1)
+    [aggregate success] level=1  4 patches → 1 batches (parallel, batch_size=8)
+      [aggregate success] level=1 batch [0:4] → 1 patch (6 edits)
+    [3/6 done] merged 6 edits
+    [4/6 SELECT] 6 -> 1 edits (budget=1, lr_control=fixed)
+    [5/6 UPDATE] skill_len 2478 -> 2808
+    [6/6 EVALUATE] selection items=16
+  Skill has 2808 characters, above the cap of 2500: every item counts as failed
+    [6/6 EVALUATE] REJECT soft=0.0000 <= current=0.8599
+
+  [STEP 3 done] epoch=3 action=reject current=0.8599 best=0.8599 dt=1210.5s
+    timing: rollout=1020.5s reflect=163.9s aggregate=17.5s select=8.6s evaluate=0.0s
+
+  [done] best skill from step 2, score=0.8599
+
+============================================================
+  Final Summary
+============================================================
+  steps=3 accept=2 reject=1 skip=0
+  best_score=0.8599 (step 2)  wall=4088s
+    epoch 1: accept=1 reject=0 best=0.7397
+    epoch 2: accept=1 reject=0 best=0.8599
+    epoch 3: accept=0 reject=1 best=0.8599
+  total tokens: 445,636 (prompt=371,978 completion=73,658 calls=23)
